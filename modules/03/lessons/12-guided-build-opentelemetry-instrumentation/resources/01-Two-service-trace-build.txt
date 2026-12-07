@@ -88,6 +88,7 @@ with urllib.request.urlopen("http://127.0.0.1:8080/availability?sku=demo-item", 
 
 verify_trace.py
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -114,7 +115,32 @@ def check(condition, message):
 if len(sys.argv) != 3:
     raise SystemExit("Usage: python verify_trace.py availability-spans.txt inventory-spans.txt")
 
-spans = read_spans(sys.argv[1]) + read_spans(sys.argv[2])
+try:
+    spans = read_spans(sys.argv[1]) + read_spans(sys.argv[2])
+except (OSError, UnicodeError, ValueError) as error:
+    raise SystemExit("Trace check failed: cannot read JSON span captures: " + str(error))
+
+
+def valid_id(value, digits):
+    # ConsoleSpanExporter uses a 0x prefix and fixed-width hexadecimal IDs.
+    return (isinstance(value, str)
+            and re.fullmatch(r"0x[0-9a-f]{%d}" % digits, value) is not None
+            and int(value[2:], 16) != 0)
+
+
+for span in spans:
+    check(isinstance(span, dict), "each exported span must be a JSON object")
+    context = span.get("context")
+    check(isinstance(context, dict), "missing span context")
+    check(valid_id(context.get("trace_id"), 32), "invalid or zero trace ID")
+    check(valid_id(context.get("span_id"), 16), "invalid or zero span ID")
+    resource = span.get("resource")
+    check(isinstance(resource, dict), "missing resource")
+    attributes = resource.get("attributes")
+    check(isinstance(attributes, dict), "missing resource attributes")
+    check(isinstance(attributes.get("service.name"), str), "missing service name")
+    check(isinstance(span.get("name"), str), "missing span name")
+    check("kind" in span and "parent_id" in span, "missing span kind or parent field")
 expected = {
     ("availability-service", "GET /availability"): (None, "SpanKind.SERVER"),
     ("availability-service", "availability.check"): (("availability-service", "GET /availability"), "SpanKind.INTERNAL"),

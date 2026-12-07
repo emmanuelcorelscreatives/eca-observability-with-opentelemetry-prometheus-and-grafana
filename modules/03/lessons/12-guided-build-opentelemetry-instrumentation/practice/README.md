@@ -19,3 +19,25 @@ From a third terminal run `python request.py` once, then `python verify_trace.py
 All five spans should have the same trace ID and distinct span IDs. Compare IDs and service labels, not the order of emitted entries: nested spans may finish before their parents. A successful response alone does not establish propagation. After a successful run, try the verifier on a **copy** of one span file with a changed parent or trace ID; it should fail. Do not edit the original evidence to make it pass.
 
 This lab was verified with two temporary loopback processes and one real local HTTP request. No collector, backend, remote host, load, or production telemetry was tested. Do not commit raw span dumps from your machine; they can contain runtime metadata. The original handout uses fixed ports; the clean companion adds optional port configuration and a readiness line without changing the trace structure.
+
+
+## Offline verifier regression checks
+
+Run `python test_verify_trace.py` from this directory. Only the Python standard
+library is required: this does not start services or contact a Collector. Four
+unittest groups run 47 bounded verifier invocations with synthetic JSON captures,
+including two positive checks (normal and reversed finish order). Expected: all
+four groups report `ok`, followed by `OK`.
+
+The negative cases cover zero, missing, malformed and wrong-width trace/span
+IDs; split traces; wrong or duplicate services/spans; incorrect kinds and parent
+links; missing fields and malformed JSON. Checks also run under `python -O`.
+The verifier requires ConsoleSpanExporter's fixed-width lowercase `0x` ID format,
+not OTLP JSON's unprefixed IDs. It rejects all-zero IDs even when every span uses
+the same value: equality alone is not a valid trace identity. Inputs containing
+broken structure now fail with `Trace check failed:` rather than a traceback.
+
+These fixtures are not new HTTP/SDK results. The earlier actual two-service
+run remains separate evidence. A passing capture verifies the stated identities
+and topology only; it cannot authenticate a dump, prove all requests were
+captured, or establish backend delivery, timing or production readiness.
