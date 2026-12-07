@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "description": "Local context-propagation teaching example",
+  "dependencies": {
+    "@opentelemetry/api": "1.10.0",
+    "@opentelemetry/sdk-node": "0.302.0",
+    "@opentelemetry/sdk-trace": "3.1.2"
+  }
+}

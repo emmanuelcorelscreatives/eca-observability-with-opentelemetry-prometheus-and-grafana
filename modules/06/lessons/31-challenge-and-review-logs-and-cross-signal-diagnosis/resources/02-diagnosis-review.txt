@@ -1,0 +1,32 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 31: Challenge and review: Logs and cross-signal diagnosis
+Resource: diagnosis-review.txt
+Purpose: Reusable review record with a completed worked case and blank fields for the independent case or a real investigation.
+
+WORKED CASE: changed-failure-case.txt
+Expected result: POST /checkout returns HTTP 201.
+Observed result: test request case-104 returned HTTP 502 at 2026-10-15T14:07:31.280Z.
+Dashboard observation: one POST /checkout server-error response in the isolated 14:05–14:10 UTC window; the panel is an aggregate observation.
+Trace join: trace_id=4d927a5d7a1c43c98af1e4e94a441c31; checkout-service root span 00000000000000a1 returned 502.
+Boundary observation: checkout-service client span 00000000000000b2 called POST /authorize toward payment-service and recorded HTTP 503.
+Log join: checkout-service ERROR at 14:07:31.237Z has the same trace_id and span_id as that client span; message="gateway timeout". Its timestamp falls within the client span.
+Unavailable payment-side evidence: no payment-service SERVER span in the retrieved trace; search for matching payment-service logs in the 14:05–14:10 UTC window returned 0 entries.
+Previous diagnosis: The payment service is down because no payment logs appeared.
+Revised finding: In the isolated test window, POST /checkout returned 502. Its checkout-service trace shows a payment client call to POST /authorize with a recorded 503 response. A checkout log on that span says "gateway timeout." No payment-service server span or matching payment-service log is available in this record, so the cause beyond the outbound call is not established.
+Reason for revision: Missing payment logs do not establish downtime. The checkout client recorded a 503 response, but neither that response nor the checkout log message establishes the underlying payment-side cause.
+Useful follow-up: Check whether a corresponding upstream request record exists; check what condition makes checkout-service emit the "gateway timeout" message for this call.
+
+INDEPENDENT REVIEW — leave blank until you investigate independent-case.txt or your own request
+Case or request identifier:
+Expected result:
+Observed result:
+Dashboard route, time window, and observation:
+Trace identifier, lookup attempted, and result:
+Root and boundary spans, if retrieved:
+Available logs, emitting service, time, and matching identifiers:
+Original diagnosis or initial hypothesis:
+Revised diagnosis:
+Reason for revision:
+What the evidence does not establish:
+Specific follow-up checks:
+
+Verified course plan date: 2026-11-04

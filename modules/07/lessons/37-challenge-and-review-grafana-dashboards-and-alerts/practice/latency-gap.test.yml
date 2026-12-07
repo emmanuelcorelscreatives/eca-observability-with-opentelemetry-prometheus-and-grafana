@@ -1,0 +1,35 @@
+rule_files: []
+evaluation_interval: 30s
+tests:
+  - name: synthetic_gap_rehearsal
+    interval: 30s
+    promql_expr_test:
+      - expr: 'vector(1.8)'
+        eval_time: 1m
+        exp_samples:
+          - labels: '{}'
+            value: 1.8
+      - expr: 'vector(1.8) unless vector(0)'
+        eval_time: 1m
+        exp_samples: []
+      - expr: 'vector(1.8) unless vector(0)'
+        eval_time: 1m
+        exp_samples: []
+      - expr: 'vector(0.4)'
+        eval_time: 1m
+        exp_samples:
+          - labels: '{}'
+            value: 0.4
+      - expr: '(vector(1.8)) > bool 1'
+        eval_time: 1m
+        exp_samples:
+          - labels: '{}'
+            value: 1
+      - expr: '(vector(1.8) unless vector(0)) > bool 1'
+        eval_time: 1m
+        exp_samples: []
+      - expr: '(vector(0.4)) > bool 1'
+        eval_time: 1m
+        exp_samples:
+          - labels: '{}'
+            value: 0

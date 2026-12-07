@@ -1,0 +1,26 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 4: Instrumentation boundaries
+Resource: Request-boundary worksheet
+Purpose: A reusable record for identifying components, handoffs, dependencies, and responsibility on one selected request path.
+
+Journey: ____________________
+User action that starts it: ____________________
+Response or outcome that ends the user-facing request: ____________________
+
+For each component on this path, record:
+Component name | What it does for this journey | Component it calls next | Dependency outside its process | Responsible team, or 'confirm'
+____________________ | ____________________ | ____________________ | ____________________ | ____________________
+____________________ | ____________________ | ____________________ | ____________________ | ____________________
+____________________ | ____________________ | ____________________ | ____________________ | ____________________
+
+For each handoff, record:
+Caller → receiver | Call type, if known | What the caller can establish | What the receiver must establish | Question to check
+____________________ | ____________________ | ____________________ | ____________________ | ____________________
+____________________ | ____________________ | ____________________ | ____________________ | ____________________
+
+Work triggered beyond the user-facing response, if any: ____________________
+Condition that enables that branch, if any: ____________________
+Team assignments still to confirm: ____________________
+
+Review: Trace from the entry point to the response. Follow each branch one component farther where a dependency matters. Do not turn an unknown team, conditional call, or unobserved request into an assumed fact.
+
+Verified course plan date: 2026-11-04

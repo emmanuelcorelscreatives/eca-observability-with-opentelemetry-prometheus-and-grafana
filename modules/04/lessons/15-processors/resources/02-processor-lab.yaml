@@ -1,0 +1,37 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 15: Processors
+Resource: processor-lab.yaml
+Purpose: Complete processed configuration; use the baseline resource as this file’s initial contents, then replace it with these contents for the second run.
+
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  filter:
+    error_mode: ignore
+    trace_conditions:
+      - 'span.name == "GET /healthz" and resource.attributes["service.name"] == "checkout-api"'
+  resource/mark-local:
+    attributes:
+      - key: deployment.environment.name
+        value: local
+        action: insert
+  batch:
+    send_batch_size: 3
+    timeout: 2s
+
+exporters:
+  debug:
+    verbosity: detailed
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [filter, resource/mark-local, batch]
+      exporters: [debug]
+
+
+Verified course plan date: 2026-11-04

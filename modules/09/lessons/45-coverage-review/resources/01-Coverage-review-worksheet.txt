@@ -1,0 +1,52 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 45: Coverage review
+Resource: Coverage review worksheet
+Purpose: Turn a request-path investigation into evidence-scoped findings, explicit coverage limits, and one prioritized observation.
+
+COPY FOR YOUR INVESTIGATION
+
+Journey and route:
+Incident window and time zone:
+Relevant service-map version or location:
+
+Observations — record what you can return to:
+- Request metric, matching route, outcome definition, and window:
+- Stored traces actually inspected, with stable identifiers where available:
+- Relevant log events and their correlation evidence:
+- Known trace-sampling policy for this window, if established:
+
+Boundary review — repeat for every relevant boundary:
+- From → to:
+- Evidence of what is visible:
+- Coverage status: instrumented / known uninstrumented / not established:
+- What this evidence cannot show:
+- Operational question left open:
+
+Sampling review:
+- Population described by the request metric:
+- Population eligible under the known trace-selection policy:
+- Traces inspected:
+- Requests without a stored trace: describe the search and window; do not assign a reason from absence alone.
+
+Findings — use one entry per claim:
+- Exact claim:
+- Supporting observation:
+- Scope: requests, route, window, and boundary:
+- Stronger claim this evidence does not establish:
+
+Highest-priority uncertainty:
+Additional observation that would answer it:
+What would remain unknown afterward:
+Separate, lower-priority gaps:
+
+WORKED EXAMPLE — ILLUSTRATIVE INPUTS, NOT PROJECT MEASUREMENTS
+
+Journey: POST /checkout → payments service → outside payment provider; receipt work follows through a background worker.
+Window: one ten-minute incident window.
+Observations: Checkout counter records 1,200 requests and 120 errors for the same route and window. Two inspected stored failed-request traces each show an outgoing payment-client call ending in timeout. A worker log records a receipt attempt but has no trace context attaching it to either inspected trace. The illustrative trace policy is 10% head sampling.
+Boundaries: Checkout → payments has outgoing and receiving spans in the inspected traces. Payments → provider has an outgoing client span, but provider internals are uninstrumented from this project's side. The example service map records no receipt-worker processing span; a worker log does not replace it.
+Supported findings: The counter records 120 errors among 1,200 checkout requests in the window. Each of the two inspected failed traces shows a payment-client timeout after a wait on the outgoing call. A receipt attempt is logged but cannot be attached to either inspected checkout trace.
+Not established: That every recorded checkout error was a provider-call timeout; that the provider's internal operation caused the timeouts; or that the logged worker attempt delayed either inspected checkout.
+Priority: Count every payment-client call by outcome independently of trace sampling, then compare those outcomes with checkout errors over the same window. This would describe the client's outcomes across calls; it still would not expose provider internals.
+Separate gap: A receipt-worker processing span linked to originating work would improve visibility for retained traces.
+
+Verified course plan date: 2026-11-04

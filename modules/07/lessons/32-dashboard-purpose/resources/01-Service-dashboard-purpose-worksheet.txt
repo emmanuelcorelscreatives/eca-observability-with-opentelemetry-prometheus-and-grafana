@@ -1,0 +1,24 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 32: Dashboard purpose
+Resource: Service dashboard purpose worksheet
+Purpose: Plan a dashboard reading path before building its views.
+
+Journey: ____________________
+User action and needed outcome, in one sentence: ____________________
+Where does this journey begin and end? ____________________
+Request path and relevant boundaries: ____________________
+
+Top of dashboard — customer impact:
+1. Are attempts reaching the measured service? Proposed evidence: __________ Next check if it changes: __________
+2. Are recorded attempts completing successfully? Define the matching set of attempts: __________ Next check: __________
+3. Are attempts completing in a useful amount of time? Proposed evidence: __________ Next check: __________
+
+Middle — explanatory questions, ordered along the request path:
+Boundary: __________ Question: __________ Why it could explain customer impact: __________ Next check: __________
+Boundary: __________ Question: __________ Why it could explain customer impact: __________ Next check: __________
+Supporting service condition, only if useful: __________ Decision it would change: __________
+
+Detailed evidence to inspect after identifying an affected boundary: trace __________ correlated log event __________
+
+Reading-order test: Can I identify customer impact first? Are volume, completion, and duration scoped to the same journey and comparable periods? Would missing attempts or missing telemetry change my interpretation? Does each explanatory view lead to a specific next check? Remove or revise any view that has no clear answer.
+
+Verified course plan date: 2026-11-04

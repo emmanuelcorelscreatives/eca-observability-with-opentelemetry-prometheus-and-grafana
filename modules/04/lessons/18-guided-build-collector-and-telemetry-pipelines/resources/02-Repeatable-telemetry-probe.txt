@@ -1,0 +1,100 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 18: Guided build: Collector and telemetry pipelines
+Resource: Repeatable telemetry probe
+Purpose: Generate uniquely identifiable, small trace, metric, and log test inputs.
+
+Save as collector-lab/probe.py. Requires Python 3 standard library only. The input contains no customer data.
+
+```python
+import json
+import sys
+import time
+import uuid
+from pathlib import Path
+from urllib.request import Request, urlopen
+
+PHASES = {"baseline", "outage", "recovery"}
+if len(sys.argv) != 2 or sys.argv[1] not in PHASES:
+    raise SystemExit("usage: python3 probe.py baseline|outage|recovery")
+
+phase = sys.argv[1]
+trace_id = uuid.uuid4().hex
+span_id = uuid.uuid4().hex[:16]
+started = time.time_ns()
+ended = started + 2_000_000
+stamp = str(ended)
+attribute = {"key": "phase", "value": {"stringValue": phase}}
+resource = {"attributes": [
+    {"key": "service.name", "value": {"stringValue": "pipeline-probe"}}
+]}
+
+payloads = {
+    "metrics": {"resourceMetrics": [{
+        "resource": resource,
+        "scopeMetrics": [{"scope": {"name": "pipeline-probe"},
+            "metrics": [{"name": "course_pipeline_probe",
+                "gauge": {"dataPoints": [{
+                    "attributes": [attribute],
+                    "timeUnixNano": stamp,
+                    "asInt": "1"
+                }]}}
+            ]}]
+    }]},
+    "logs": {"resourceLogs": [{
+        "resource": resource,
+        "scopeLogs": [{"scope": {"name": "pipeline-probe"},
+            "logRecords": [{
+                "timeUnixNano": stamp,
+                "severityNumber": 9,
+                "severityText": "INFO",
+                "body": {"stringValue": "pipeline probe " + phase},
+                "attributes": [attribute],
+                "traceId": trace_id,
+                "spanId": span_id
+            }]}
+        ]
+    }]},
+    "traces": {"resourceSpans": [{
+        "resource": resource,
+        "scopeSpans": [{"scope": {"name": "pipeline-probe"},
+            "spans": [{
+                "traceId": trace_id,
+                "spanId": span_id,
+                "name": "pipeline-probe " + phase,
+                "kind": 1,
+                "startTimeUnixNano": str(started),
+                "endTimeUnixNano": stamp,
+                "attributes": [attribute]
+            }]}
+        ]
+    }]}
+}
+
+record = {"phase": phase, "trace_id": trace_id,
+          "span_id": span_id, "time_unix_nano": stamp,
+          "http_status": {}}
+for signal, payload in payloads.items():
+    request = Request(
+        "http://localhost:4318/v1/" + signal,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json"},
+        method="POST",
+    )
+    try:
+        with urlopen(request, timeout=5) as response:
+            status = response.status
+            body = response.read().decode("utf-8")
+            print(signal, "HTTP", status, body)
+            record["http_status"][signal] = status
+    except Exception as error:
+        print(signal, "send failed:", error)
+        record["http_status"][signal] = "send failed: " + str(error)
+
+with Path("probe-inputs.jsonl").open("a", encoding="utf-8") as output:
+    output.write(json.dumps(record) + "\n")
+print("phase=" + phase, "trace_id=" + trace_id,
+      "span_id=" + span_id)
+```
+
+The HTTP paths, lower-camel-case fields, decimal-string timestamps, and hex trace identifiers follow the OpenTelemetry Protocol JSON encoding. A receiver response records receipt; it is not proof of backend delivery. ([opentelemetry.io](https://opentelemetry.io/docs/specs/otlp/?utm_source=openai))
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,7 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 26: Structured logs
+Resource: Implementation references
+Purpose: Technical grounding for the runnable exercise.
+
+Python’s logging guide describes INFO for ordinary operation, WARNING for unexpected conditions when software still works, and ERROR when a function cannot be performed. ([docs.python.org](https://docs.python.org/3/howto/logging.html?utm_source=openai)) Python logging supports adding application fields through extra and sending formatted records through a StreamHandler. ([docs.python.org](https://docs.python.org/3/library/logging.html?utm_source=openai)) The JSON module serializes a dictionary as a JSON string. ([docs.python.org](https://docs.python.org/3/library/json.html?highlight=json+parse&utm_source=openai)) An aware UTC datetime can be created from a timestamp and rendered with isoformat. ([docs.python.org](https://docs.python.org/3.13/library/datetime.html?utm_source=openai)) Python’s performance counter is suitable for measuring elapsed time by subtracting two readings. ([docs.python.org](https://docs.python.org/3/library/time.html?utm_source=openai))
+
+Verified course plan date: 2026-11-04

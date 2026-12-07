@@ -1,0 +1,50 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 38: Baseline workload
+Resource: baseline-notes.txt
+Purpose: Record request inputs, controlled conditions, actual results, and rules for a valid later comparison.
+
+Journey and expected outcome:
+Selected request:
+Why this request represents the journey:
+Method: GET
+Primary input URL:
+Alternate input URL:
+Input difference:
+Expected status: 200
+Mix: 4 primary to 1 alternate
+
+Environment:
+Application build and configuration:
+Test-data snapshot:
+Relevant dependencies:
+Cache policy and warm-up procedure:
+Background traffic and jobs:
+Load-generator location and network path:
+k6 version:
+baseline.js revision:
+Arrival rate: 5 iterations per second
+Measurement window: 2 minutes per run
+Preallocated and maximum virtual users: 20
+
+                                      Baseline 1       Baseline 2
+Start and end time, including zone:
+Application build:
+Data snapshot:
+Completed iterations:
+HTTP requests:
+Interrupted or dropped iterations:
+Status-200 check failures:
+http_req_failed:
+http_req_duration median:
+http_req_duration p(95):
+primary_ms median and p(95):
+alternate_ms median and p(95):
+Saved terminal output file:
+
+Repeat procedure: Confirm environment and data; enter the same two URLs; apply the recorded cache policy; run a 30-second warm-up; capture two separate 2-minute windows at 5 starts per second; record results and conditions.
+Intended change for after runs:
+Non-equivalent if: Request method, URLs, input mix, dataset, dependency conditions, cache state, generator, load, measurement length, or background traffic differs unexpectedly; or scheduled work is dropped or interrupted.
+After-run build and results:
+Comparison decision and reasons:
+
+
+Verified course plan date: 2026-11-04

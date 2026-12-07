@@ -1,0 +1,70 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 14: Receivers and exporters
+Resource: Collector signal-route example and worksheet
+Purpose: Provide the exact example files shown in the lesson and a reusable format for recording the routes in a project.
+
+Example application environment file: .env
+OTEL_EXPORTER_OTLP_ENDPOINT=http://collector:4318
+OTEL_EXPORTER_OTLP_PROTOCOL=http/protobuf
+
+Example Collector file: collector-config.yaml
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318
+
+exporters:
+  otlp/tempo:
+    endpoint: tempo:4317
+    tls:
+      insecure: true
+  prometheus:
+    endpoint: 0.0.0.0:9464
+  otlphttp/loki:
+    endpoint: http://loki:3100/otlp
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      exporters: [otlp/tempo]
+    metrics:
+      receivers: [otlp]
+      exporters: [prometheus]
+    logs:
+      receivers: [otlp]
+      exporters: [otlphttp/loki]
+
+Example Tempo receiving configuration: tempo.yaml
+Note: This is the relevant receiving section, not a complete Tempo configuration.
+distributor:
+  receivers:
+    otlp:
+      protocols:
+        grpc:
+          endpoint: 0.0.0.0:4317
+
+Example Prometheus scrape configuration: prometheus.yml
+Note: This is the relevant scrape section, not a complete Prometheus configuration.
+scrape_configs:
+  - job_name: collector-app
+    static_configs:
+      - targets: ['collector:9464']
+
+Completed example route record: signal-routes.txt
+Signal | Application source | Collector receiver | Collector exporter | Destination
+Traces | OTLP HTTP, collector:4318 | otlp, HTTP listener 0.0.0.0:4318 | otlp/tempo, tempo:4317 | Tempo OTLP gRPC listener, port 4317
+Metrics | OTLP HTTP, collector:4318 | otlp, HTTP listener 0.0.0.0:4318 | prometheus, exposed on 0.0.0.0:9464/metrics | Prometheus scrapes collector:9464
+Logs | OTLP HTTP, collector:4318 | otlp, HTTP listener 0.0.0.0:4318 | otlphttp/loki, base endpoint http://loki:3100/otlp | Loki OTLP HTTP ingestion at /otlp/v1/logs
+
+Copy this blank route record for your project:
+Signal | Application source | Collector receiver and protocol | Collector exporter and address | Destination and receiving configuration
+Traces | | | |
+Metrics | | | |
+Logs | | | |
+
+For each populated row, match the application address to the Collector listener, find the pipeline that references that receiver and exporter, and match the outgoing address to the backend listener or scrape target. Leave a row unpopulated when the application does not export that signal.
+
+Verified course plan date: 2026-11-04

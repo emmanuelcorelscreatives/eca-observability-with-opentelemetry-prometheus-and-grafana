@@ -1,0 +1,108 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 10: Context propagation
+Resource: Context propagation demonstration
+Purpose: Runnable, two-process example for checking HTTP and background-job parentage.
+
+Use a Node.js version with built-in fetch, such as Node.js 20 or later. In an empty working directory, run:
+
+npm init -y
+npm install --save-exact @opentelemetry/api@1.10.0 @opentelemetry/sdk-node@0.302.0 @opentelemetry/sdk-trace@3.1.2
+
+Create instrumentation.js:
+
+const { NodeSDK } = require('@opentelemetry/sdk-node');
+const {
+  ConsoleSpanExporter,
+  SimpleSpanProcessor,
+} = require('@opentelemetry/sdk-trace');
+
+const sdk = new NodeSDK({
+  serviceName: process.argv[2] === 'front' ? 'checkout-api' : 'pricing-api',
+  spanProcessors: [
+    new SimpleSpanProcessor({ exporter: new ConsoleSpanExporter() }),
+  ],
+});
+sdk.start();
+
+Create demo.js:
+
+const http = require('node:http');
+const { context, propagation, trace } = require('@opentelemetry/api');
+
+const tracer = trace.getTracer('journey');
+
+if (process.argv[2] === 'pricing') {
+  const jobs = [];
+
+  // Registered before any request: this timer does not inherit a request's context.
+  setInterval(() => {
+    const job = jobs.shift();
+    if (!job) return;
+
+    const parent = propagation.extract(context.active(), job.meta);
+    tracer.startActiveSpan('send-receipt', {}, parent, (span) => {
+      try {
+        console.log('completed queued job');
+      } finally {
+        span.end();
+      }
+    });
+  }, 250);
+
+  http.createServer((req, res) => {
+    if (req.url !== '/price') {
+      res.writeHead(404);
+      res.end();
+      return;
+    }
+
+    const incoming = propagation.extract(context.active(), req.headers);
+    tracer.startActiveSpan('price', {}, incoming, (span) => {
+      try {
+        const meta = {};
+        propagation.inject(context.active(), meta);
+        jobs.push({ meta });
+        res.end('priced');
+      } finally {
+        span.end();
+      }
+    });
+  }).listen(8081, '127.0.0.1', () => console.log('pricing ready'));
+} else if (process.argv[2] === 'front') {
+  http.createServer((req, res) => {
+    if (req.url !== '/checkout') {
+      res.writeHead(404);
+      res.end();
+      return;
+    }
+
+    tracer.startActiveSpan('checkout', async (span) => {
+      try {
+        const headers = {};
+        propagation.inject(context.active(), headers);
+        const response = await fetch('http://127.0.0.1:8081/price', { headers });
+        if (!response.ok) {
+          res.writeHead(502);
+          res.end('pricing failed');
+          return;
+        }
+        await response.text();
+        res.end('checkout accepted');
+      } catch (error) {
+        res.writeHead(502);
+        res.end('pricing unavailable');
+      } finally {
+        span.end();
+      }
+    });
+  }).listen(8080, '127.0.0.1', () => console.log('front ready'));
+}
+
+Run these in separate terminals, in order:
+
+node --require ./instrumentation.js demo.js pricing
+node --require ./instrumentation.js demo.js front
+curl http://127.0.0.1:8080/checkout
+
+In Windows PowerShell, use curl.exe http://127.0.0.1:8080/checkout for the last command. Compare the actual exported records: price.traceId = checkout.traceId; price.parentSpanContext.spanId = checkout.id; send-receipt.traceId = price.traceId; send-receipt.parentSpanContext.spanId = price.id. For a controlled break, stop pricing, remove only propagation.inject(context.active(), meta);, restart pricing, and make a fresh request. Restore the line and restart pricing when finished.
+
+Verified course plan date: 2026-11-04

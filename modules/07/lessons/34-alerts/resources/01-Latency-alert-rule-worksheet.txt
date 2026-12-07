@@ -1,0 +1,20 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 34: Alerts
+Resource: Latency alert rule worksheet
+Purpose: Record an implementable latency condition, persistence period, ownership, and checks before relying on the rule.
+
+Journey and route: ______
+Owning team: ______
+Working dashboard query or metric and filters: ______
+Measurement and unit: ______
+Threshold and comparison: ______
+Query lookback window: ______
+Evaluation interval: ______
+Pending period: ______
+No-data behavior: ______
+Query-error behavior: ______
+Owner label and value: ______
+Existing contact point or matching notification policy: ______
+Notification summary: ______
+Checks: Preview returns the intended request population; unit matches the threshold; returned series produce the intended number of alert instances; the selected team destination exists; the saved rule's actual evaluation state and routing have been inspected. Record observed results rather than assuming that saving a rule delivered a notification.
+
+Verified course plan date: 2026-11-04

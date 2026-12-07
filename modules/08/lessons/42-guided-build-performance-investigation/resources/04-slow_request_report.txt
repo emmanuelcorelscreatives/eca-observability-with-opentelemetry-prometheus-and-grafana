@@ -1,0 +1,23 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 42: Guided build: Performance investigation
+Resource: slow_request_report.txt
+Purpose: Concise investigation report to complete with observed measurements and trace evidence.
+
+Request and expected response: GET http://127.0.0.1:8765/quote; HTTP 200 with {"total":30}
+Environment and application revision before/after:
+Other traffic or changes to test conditions:
+Workload for each run: 5 warm-ups; 50 sequential measured requests; same machine, URL, response check, and local stack.
+Before run UTC window:
+Before trace ID and observed operation sequence:
+Diagnosis: Which timed operation was unnecessary, and what does the code show?
+Single fix and restart confirmation:
+After run UTC window:
+After trace ID and observed operation sequence:
+Response check: Did all 100 measured requests succeed, and did body fingerprints match?
+p50 client milliseconds: before ___; after ___; improvement ___%.
+p95 client milliseconds, nearest-rank: before ___; after ___; improvement ___%.
+Causal argument: baseline trace → code evidence → targeted edit → after-trace mechanism check → comparable client measurements.
+Claim limited to:
+Uncontrolled factors or remaining uncertainty:
+
+
+Verified course plan date: 2026-11-04

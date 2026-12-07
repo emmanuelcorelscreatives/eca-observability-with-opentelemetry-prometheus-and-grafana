@@ -1,0 +1,74 @@
+rule_files: []
+evaluation_interval: 1m
+fuzzy_compare: true
+tests:
+  - name: checkout_rates_and_histograms
+    interval: 1m
+    input_series:
+      - series: 'http_requests_total{job="checkout",route="/checkout",status_code="200"}'
+        values: '0+540x5 stale _x6'
+      - series: 'http_requests_total{job="checkout",route="/checkout",status_code="500"}'
+        values: '0+60x5 stale _x6'
+      - series: 'http_request_duration_seconds_sum{job="checkout",route="/checkout"}'
+        values: '0+120x5 stale _x6'
+      - series: 'http_request_duration_seconds_count{job="checkout",route="/checkout"}'
+        values: '0+600x5 stale _x6'
+      - series: 'http_request_duration_seconds_bucket{job="checkout",route="/checkout",le="0.1"}'
+        values: '0+120x5 stale _x6'
+      - series: 'http_request_duration_seconds_bucket{job="checkout",route="/checkout",le="0.3"}'
+        values: '0+480x5 stale _x6'
+      - series: 'http_request_duration_seconds_bucket{job="checkout",route="/checkout",le="0.5"}'
+        values: '0+600x5 stale _x6'
+      - series: 'http_request_duration_seconds_bucket{job="checkout",route="/checkout",le="+Inf"}'
+        values: '0+600x5 stale _x6'
+      - series: 'http_requests_total{job="checkout",route="/health",status_code="200"}'
+        values: '0+6000x5 stale _x6'
+    promql_expr_test:
+      - expr: 'sum(rate(http_requests_total{job="checkout",route="/checkout"}[5m]))'
+        eval_time: 5m
+        exp_samples:
+          - labels: '{}'
+            value: 10
+      - expr: 'sum(rate(http_requests_total{job="checkout",route="/checkout"}[5m]))'
+        eval_time: 12m
+        exp_samples: []
+      - expr: 'sum(rate(http_requests_total{job="checkout",route="/checkout",status_code=~"5.."}[5m]))'
+        eval_time: 5m
+        exp_samples:
+          - labels: '{}'
+            value: 1
+      - expr: 'sum(rate(http_requests_total{job="checkout",route="/checkout",status_code=~"5.."}[5m]))'
+        eval_time: 12m
+        exp_samples: []
+      - expr: 'sum(rate(http_requests_total{job="checkout",route="/checkout",status_code=~"5.."}[5m])) / sum(rate(http_requests_total{job="checkout",route="/checkout"}[5m]))'
+        eval_time: 5m
+        exp_samples:
+          - labels: '{}'
+            value: 0.1
+      - expr: 'sum(rate(http_requests_total{job="checkout",route="/checkout",status_code=~"5.."}[5m])) / sum(rate(http_requests_total{job="checkout",route="/checkout"}[5m]))'
+        eval_time: 12m
+        exp_samples: []
+      - expr: 'sum(rate(http_request_duration_seconds_sum{job="checkout",route="/checkout"}[5m])) / sum(rate(http_request_duration_seconds_count{job="checkout",route="/checkout"}[5m]))'
+        eval_time: 5m
+        exp_samples:
+          - labels: '{}'
+            value: 0.2
+      - expr: 'sum(rate(http_request_duration_seconds_sum{job="checkout",route="/checkout"}[5m])) / sum(rate(http_request_duration_seconds_count{job="checkout",route="/checkout"}[5m]))'
+        eval_time: 12m
+        exp_samples: []
+      - expr: 'sum(rate(http_request_duration_seconds_bucket{job="checkout",route="/checkout",le="0.3"}[5m])) / sum(rate(http_request_duration_seconds_count{job="checkout",route="/checkout"}[5m]))'
+        eval_time: 5m
+        exp_samples:
+          - labels: '{}'
+            value: 0.8
+      - expr: 'sum(rate(http_request_duration_seconds_bucket{job="checkout",route="/checkout",le="0.3"}[5m])) / sum(rate(http_request_duration_seconds_count{job="checkout",route="/checkout"}[5m]))'
+        eval_time: 12m
+        exp_samples: []
+      - expr: 'histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket{job="checkout",route="/checkout"}[5m])))'
+        eval_time: 5m
+        exp_samples:
+          - labels: '{}'
+            value: 0.45
+      - expr: 'histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket{job="checkout",route="/checkout"}[5m])))'
+        eval_time: 12m
+        exp_samples: []

@@ -1,0 +1,11 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 17: Failure behavior
+Resource: Evidence interpretation references
+Purpose: Anchor the worksheet’s metric and recovery interpretations to product documentation.
+
+The OpenTelemetry Demo minimal mode includes the observability services used here. ([opentelemetry.io](https://opentelemetry.io/docs/demo/docker-deployment/))
+The demo’s trace exporter is named otlp_grpc/jaeger and uses a sending queue. ([github.com](https://github.com/open-telemetry/opentelemetry-demo/blob/main/src/otel-collector/otelcol-config-observability.yml))
+Collector internal metrics distinguish queue size, failed sends, failed enqueues, and successful sends. ([opentelemetry.io](https://opentelemetry.io/docs/collector/internal-telemetry/))
+A failed send does not inherently mean permanent loss; retries and queue capacity affect the outcome. ([opentelemetry.io](https://opentelemetry.io/docs/collector/internal-telemetry/))
+The demo’s Jaeger trace backend uses memory storage, so stopping it also removes traces previously held there. ([github.com](https://github.com/open-telemetry/opentelemetry-demo/blob/main/src/jaeger/config.yml))
+
+Verified course plan date: 2026-11-04

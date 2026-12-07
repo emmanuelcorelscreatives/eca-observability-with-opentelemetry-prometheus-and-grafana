@@ -1,0 +1,22 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 16: Resource limits
+Resource: Exercise commands
+Purpose: Commands in demonstration order; run them from the directory holding the exercise files.
+
+Terminal 1:
+docker compose config
+docker compose run --rm collector validate --config=/etc/otelcol/config.yaml
+docker compose up -d sink collector
+docker compose logs collector
+
+Terminal 2, started before the burst:
+docker compose run --rm monitor
+
+Terminal 1, while the monitor runs:
+docker compose run --rm load
+
+Repeat the monitor and load commands if the first set of snapshots misses the burst. When finished:
+docker compose down
+
+The Collector documents its configuration-validation command and internal queue and memory metrics. ([opentelemetry.io](https://opentelemetry.io/pl/docs/collector/configuration/?utm_source=openai))
+
+Verified course plan date: 2026-11-04

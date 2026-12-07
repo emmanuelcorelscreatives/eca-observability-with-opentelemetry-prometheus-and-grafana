@@ -1,0 +1,48 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 15: Processors
+Resource: sample-traces.json
+Purpose: Fixed OTLP/HTTP JSON input with a checkout parent, its child span, and an independent health-check span.
+
+{
+  "resourceSpans": [
+    {
+      "resource": {
+        "attributes": [
+          { "key": "service.name", "value": { "stringValue": "checkout-api" } },
+          { "key": "service.namespace", "value": { "stringValue": "demo" } }
+        ]
+      },
+      "scopeSpans": [
+        {
+          "scope": { "name": "processor-lesson" },
+          "spans": [
+            {
+              "traceId": "11111111111111111111111111111111",
+              "spanId": "2222222222222222",
+              "name": "GET /checkout",
+              "startTimeUnixNano": "1760000000000000000",
+              "endTimeUnixNano": "1760000000100000000"
+            },
+            {
+              "traceId": "11111111111111111111111111111111",
+              "spanId": "3333333333333333",
+              "parentSpanId": "2222222222222222",
+              "name": "POST /reserve",
+              "startTimeUnixNano": "1760000000010000000",
+              "endTimeUnixNano": "1760000000080000000"
+            },
+            {
+              "traceId": "44444444444444444444444444444444",
+              "spanId": "5555555555555555",
+              "name": "GET /healthz",
+              "startTimeUnixNano": "1760000000200000000",
+              "endTimeUnixNano": "1760000000210000000"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+
+
+Verified course plan date: 2026-11-04

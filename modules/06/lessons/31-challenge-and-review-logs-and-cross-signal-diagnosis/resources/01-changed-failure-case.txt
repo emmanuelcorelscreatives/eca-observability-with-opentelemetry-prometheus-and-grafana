@@ -1,0 +1,35 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 31: Challenge and review: Logs and cross-signal diagnosis
+Resource: changed-failure-case.txt
+Purpose: Fixed practice evidence for revising a diagnosis when a log message conflicts with a trace observation and payment-side telemetry is absent.
+
+PRACTICE FIXTURE — invented records, not live telemetry
+
+Test request
+Expected: POST /checkout returns HTTP 201.
+Observed: isolated test request case-104 returned HTTP 502 at 2026-10-15T14:07:31.280Z.
+Previous diagnosis to review: The payment service is down because no payment logs appeared.
+
+Dashboard observation
+Panel source: request responses grouped by route and status class.
+Window: 2026-10-15T14:05:00Z through 2026-10-15T14:10:00Z.
+Route: POST /checkout.
+Server-error responses in window: 1.
+Test conditions: one checkout request was sent in this isolated window.
+
+Trace record for the test request
+trace_id: 4d927a5d7a1c43c98af1e4e94a441c31
+Root span: span_id=00000000000000a1; service=checkout-service; operation=POST /checkout; kind=SERVER; start=2026-10-15T14:07:31.100Z; end=2026-10-15T14:07:31.280Z; http.response.status_code=502.
+Child span: span_id=00000000000000b2; parent_span_id=00000000000000a1; service=checkout-service; operation=POST /authorize; kind=CLIENT; target=payment-service; start=2026-10-15T14:07:31.150Z; end=2026-10-15T14:07:31.240Z; http.response.status_code=503.
+Trace inventory: no payment-service SERVER span in the retrieved trace.
+
+Available application log event
+2026-10-15T14:07:31.237Z service=checkout-service severity=ERROR trace_id=4d927a5d7a1c43c98af1e4e94a441c31 span_id=00000000000000b2 request_id=case-104 message="gateway timeout"
+
+Availability check
+Search source: available payment-service application logs.
+Filter: trace_id=4d927a5d7a1c43c98af1e4e94a441c31.
+Window: 2026-10-15T14:05:00Z through 2026-10-15T14:10:00Z.
+Search result in captured record: 0 entries.
+No payment-side application log or server span is supplied for this request.
+
+Verified course plan date: 2026-11-04

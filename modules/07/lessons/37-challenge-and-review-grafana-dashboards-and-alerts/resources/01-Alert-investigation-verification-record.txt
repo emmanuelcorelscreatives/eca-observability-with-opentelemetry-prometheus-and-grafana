@@ -1,0 +1,30 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 37: Challenge and review: Grafana dashboards and alerts
+Resource: Alert investigation verification record
+Purpose: Capture the changed condition, correction, and observed investigation path without confusing expected behavior with evidence.
+
+Service and owning team: ______
+Real latency rule and saved query: ______
+Threshold, evaluation interval, pending period: ______
+Runbook destination and first action: ______
+Dashboard or panel link: ______
+Selected service and fixed investigation time range: ______
+
+Rehearsal rule: Latency gap rehearsal
+Test contact point: ______
+Trial A query: vector(1.8)
+Trial A no-data setting: Normal
+Trial A evaluation time / observed result / notification destination: ______
+Trial B query: vector(1.8) unless vector(0)
+Trial B no-data setting: Normal
+Trial B evaluation time / observed result / notification destination: ______
+Correction: set no-data handling to No Data; confirm the DatasourceNoData route.
+Trial C query: vector(1.8) unless vector(0)
+Trial C evaluation time / observed result / notification destination: ______
+Trial D query: vector(0.4)
+Trial D evaluation time / observed result / notification destination: ______
+
+For each trial, record what Grafana actually evaluated. A query preview is not a substitute for a saved-rule evaluation. Record any rule edit between trials because edits can reset alert state. If the real rule returns some series while another disappears, check the alert event for a missing-series reason instead of calling the remaining series a recovery.
+
+Final hand-off check: Does the alert open the right service and time range? ______ Does the runbook distinguish a measured threshold breach from missing data and an evaluation error? ______ Who receives the latency alert? ______ Who receives DatasourceNoData? ______ Where is the before-and-after verification record stored? ______
+
+Verified course plan date: 2026-11-04

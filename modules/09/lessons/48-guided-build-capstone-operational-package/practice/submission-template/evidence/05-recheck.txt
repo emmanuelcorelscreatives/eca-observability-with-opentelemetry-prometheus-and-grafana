@@ -1,0 +1,9 @@
+CORRECTION AND FRESH RECHECK — do not copy old results as new observations
+Original blocked instruction/unsupported claim and its location: [FILL]
+Targeted correction, changed files and reason: [FILL]
+Corrected tested revision and local changes: [FILL]
+Primary rerun actual UTC time/command/expected/observed result: [FILL]
+Negative rerun actual UTC time/command/expected/observed result: [FILL]
+Matching new evidence references (or unavailable with reason): [FILL]
+All guide paths checked relative to their containing files: [FILL]
+Command exit codes, failures retained and remaining limits: [FILL]

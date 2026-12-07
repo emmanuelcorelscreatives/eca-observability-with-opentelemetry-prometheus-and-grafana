@@ -1,0 +1,11 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 47: Maintenance
+Resource: Product reference notes
+Purpose: Official product references for checking the maintenance workflow and its interface steps.
+
+Visual Studio Code’s Explorer manages project files, and its editor saves changes to disk; those are the file-editing actions used in the demonstration. ([code.visualstudio.com](https://code.visualstudio.com/docs/editing/getting-started/userinterface?utm_source=openai))
+OpenTelemetry describes telemetry conventions as a contract with consuming dashboards, alerts and queries. ([opentelemetry.io](https://opentelemetry.io/docs/specs/otel/versioning-and-stability/))
+Prometheus explains that each distinct metric label set creates another time series, making label changes worth reviewing. ([prometheus.io](https://prometheus.io/docs/practices/instrumentation/?utm_source=openai))
+Grafana recommends that a dashboard answer a defined question and that dashboards be reviewed as their purpose changes. ([grafana.com](https://grafana.com/docs/grafana/latest/visualizations/dashboards/build-dashboards/best-practices/))
+Grafana provides edit and save actions for dashboard revisions and a version history for comparing saved versions. ([grafana.com](https://grafana.com/docs/grafana/latest/visualizations/dashboards/build-dashboards/create-dashboard/))
+
+Verified course plan date: 2026-11-04

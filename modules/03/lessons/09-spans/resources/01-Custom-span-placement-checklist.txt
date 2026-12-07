@@ -1,0 +1,7 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 9: Spans
+Resource: Custom span placement checklist
+Purpose: Help you apply and inspect custom spans on your own mapped request.
+
+Choose the request from your baseline record. Locate one or two business operations on its code path. For each operation, write the question its duration should answer. Name the span with a stable action and object, without request-specific values. In the already-instrumented service, put `with tracer.start_as_current_span("operation name"):` immediately around the work being measured; indent that work inside the block. Leave unrelated work outside. Replay the same baseline request. In the trace backend, check that each expected span appears under the request, covers the intended operation, and has the order the code implies. If one is missing, check whether that request executed its block. If it appears as a separate root, check whether the block ran while the request was active.
+
+Verified course plan date: 2026-11-04

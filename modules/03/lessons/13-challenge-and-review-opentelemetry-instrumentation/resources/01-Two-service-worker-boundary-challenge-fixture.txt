@@ -1,0 +1,108 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 13: Challenge and review: OpenTelemetry instrumentation
+Resource: Two-service worker-boundary challenge fixture
+Purpose: Provide complete application code for the demonstrated changed request, plus the exact one-line-boundary repair. Use a separate Python environment with Flask, Requests, the OpenTelemetry API and SDK, and compatible Flask and Requests instrumentation. The previous SDK-only environment does not satisfy these prerequisites; use the pinned requirements in the linked practice companion.
+
+Save these three files in the existing project directory. This fixture exports spans to the service terminals so you can compare real IDs without configuring another telemetry component.
+
+trace_setup.py
+```python
+from opentelemetry import trace
+from opentelemetry.sdk.resources import Resource
+from opentelemetry.sdk.trace import TracerProvider
+from opentelemetry.sdk.trace.export import ConsoleSpanExporter, SimpleSpanProcessor
+
+
+def set_up_tracing(service_name):
+    provider = TracerProvider(resource=Resource.create({"service.name": service_name}))
+    provider.add_span_processor(SimpleSpanProcessor(ConsoleSpanExporter()))
+    trace.set_tracer_provider(provider)
+    return trace.get_tracer(service_name)
+```
+
+inventory.py
+```python
+from flask import Flask, jsonify
+from opentelemetry.instrumentation.flask import FlaskInstrumentor
+from trace_setup import set_up_tracing
+
+tracer = set_up_tracing("inventory-api")
+app = Flask(__name__)
+FlaskInstrumentor().instrument_app(app)
+
+
+@app.post("/reserve")
+def reserve():
+    with tracer.start_as_current_span("inventory.check_stock"):
+        return jsonify({"reserved": True})
+
+
+if __name__ == "__main__":
+    app.run(host="127.0.0.1", port=8001, use_reloader=False)
+```
+
+checkout.py — broken worker-boundary version
+```python
+from threading import Thread
+
+import requests
+from flask import Flask, jsonify, request
+from opentelemetry.instrumentation.flask import FlaskInstrumentor
+from opentelemetry.instrumentation.requests import RequestsInstrumentor
+from trace_setup import set_up_tracing
+
+tracer = set_up_tracing("checkout-api")
+app = Flask(__name__)
+FlaskInstrumentor().instrument_app(app)
+RequestsInstrumentor().instrument()
+
+
+def reserve_inventory():
+    with tracer.start_as_current_span("checkout.reserve_inventory"):
+        response = requests.post(
+            "http://127.0.0.1:8001/reserve",
+            json={"sku": "demo"},
+            timeout=3,
+        )
+        response.raise_for_status()
+
+
+@app.post("/checkout")
+def checkout():
+    payload = request.get_json(silent=True) or {}
+    mode = payload.get("mode", "direct")
+    if mode not in ("direct", "thread"):
+        return jsonify({"error": "unsupported mode"}), 400
+
+    with tracer.start_as_current_span("checkout.dispatch_inventory"):
+        if mode == "thread":
+            errors = []
+
+            def run_worker():
+                try:
+                    reserve_inventory()
+                except Exception as exc:
+                    errors.append(exc)
+
+            worker = Thread(target=run_worker)
+            worker.start()
+            worker.join()
+            if errors:
+                return jsonify({"accepted": False}), 502
+        else:
+            reserve_inventory()
+
+    return jsonify({"accepted": True})
+
+
+if __name__ == "__main__":
+    app.run(host="127.0.0.1", port=8000, use_reloader=False)
+```
+
+In this complete fixture, `run_worker` captures a failure so checkout does not report acceptance when the joined worker raises. The broken boundary is `worker = Thread(target=run_worker)`. To repair it, add `import contextvars` at the top of checkout.py and replace that one line, while still inside the `checkout.dispatch_inventory` span, with:
+```python
+parent_context = contextvars.copy_context()
+worker = Thread(target=lambda: parent_context.run(run_worker))
+```
+Keep `worker.start()`, `worker.join()`, and the error check unchanged. The demonstration’s shorter `Thread(target=reserve_inventory)` form isolates the same context break; this complete fixture uses `run_worker` so the response also reflects a worker failure.
+
+Verified course plan date: 2026-11-04

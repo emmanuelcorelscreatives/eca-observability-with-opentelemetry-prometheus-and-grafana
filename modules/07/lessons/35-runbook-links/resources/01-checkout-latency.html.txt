@@ -1,0 +1,75 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 35: Runbook links
+Resource: checkout-latency.html
+Purpose: A complete local runbook destination for the demonstrated checkout latency alert.
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout latency runbook</title>
+  <style>
+    body {
+      margin: 0;
+      background: #f5f7fa;
+      color: #182230;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.55;
+    }
+    main {
+      max-width: 760px;
+      margin: 48px auto;
+      padding: 32px;
+      background: #ffffff;
+      border: 1px solid #d9e0e8;
+      border-radius: 8px;
+    }
+    h1, h2 {
+      line-height: 1.2;
+    }
+    h2 {
+      margin-top: 32px;
+    }
+    li {
+      margin: 10px 0;
+    }
+    a {
+      color: #1f60c4;
+    }
+    code {
+      background: #eef2f6;
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Checkout latency</h1>
+    <p><strong>Owner:</strong> payments-platform</p>
+    <p><strong>Use when:</strong> the Grafana alert <code>Checkout p95 latency high</code> requires investigation.</p>
+
+    <h2>First action</h2>
+    <ol>
+      <li>Open <a href="http://localhost:3000/d/service-overview/service-overview?orgId=1&amp;var-service=checkout-api">Service Overview</a>.</li>
+      <li>Set the dashboard time range from the alert start time to the present. Keep <code>service</code> set to <code>checkout-api</code>.</li>
+      <li>Read <code>P95 latency</code>, <code>Request rate</code>, and <code>Error ratio</code> over that same time range.</li>
+      <li>Use the dashboard's existing trace drill-down to open one slow request and copy its trace ID.</li>
+    </ol>
+
+    <h2>Record before changing anything</h2>
+    <ul>
+      <li>Alert start time</li>
+      <li>Highest visible p95 latency</li>
+      <li>Request rate over the selected range</li>
+      <li>Error ratio over the selected range</li>
+      <li>One representative slow-request trace ID</li>
+    </ul>
+
+    <p>If a named dashboard view or trace drill-down is unavailable, record which evidence is missing and contact the <strong>payments-platform</strong> owner.</p>
+  </main>
+</body>
+</html>
+
+
+Verified course plan date: 2026-11-04

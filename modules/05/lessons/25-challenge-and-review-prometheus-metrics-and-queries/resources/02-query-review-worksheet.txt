@@ -1,0 +1,59 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 25: Challenge and review: Prometheus metrics and queries
+Resource: query-review-worksheet.txt
+Purpose: Preserve the before-and-after query and verification record, then repeat the review independently for volume, errors, and latency.
+
+QUERY REVIEW — CHECKOUT EXAMPLE
+
+Known fixture inputs, minutes 0–5:
+- /checkout, status 200: counter increases by 9 per minute.
+- /checkout, status 500: counter increases by 1 per minute.
+- /health, status 200: counter increases by 90 per minute.
+- At minute 12, request counters have no samples in the five-minute window; up for the api target is 0.
+
+Before — checkout errors divided by every api request:
+100 * sum(rate(http_requests_total{job="api",route="/checkout",status=~"5.."}[5m])) / sum(rate(http_requests_total{job="api"}[5m]))
+Expected at minute 5: 1 percent. This describes the flawed expression, not the checkout error percentage.
+
+After — checkout errors divided by checkout requests:
+100 * (sum(rate(http_requests_total{job="api",route="/checkout",status=~"5.."}[5m])) or vector(0)) / sum(rate(http_requests_total{job="api",route="/checkout"}[5m]))
+Expected at minute 5: 10 percent.
+Expected at minute 12: no result because there is no measured checkout denominator.
+
+Misleading missing-data fallback:
+(100 * sum(rate(http_requests_total{job="api",route="/checkout",status=~"5.."}[5m])) / sum(rate(http_requests_total{job="api"}[5m]))) or vector(0)
+Expected at minute 12: numeric 0, supplied by the fallback rather than by measured requests.
+
+Verification record:
+Command: promtool test rules query-review.test.yml
+Date and time run: __________
+Prometheus/promtool version used: __________
+Actual command outcome or failure details: __________
+Changes made after the run: __________
+
+YOUR INDEPENDENT PASS
+Use your own metric and label names. Write expected outputs before running each test.
+
+Volume query before: __________
+Changed route mix or collection input: __________
+Expected volume and scope: __________
+Observed test outcome: __________
+Revised volume query, if needed: __________
+
+Error query before: __________
+Error numerator population: __________
+Request denominator population and time window: __________
+Expected result with measured traffic: __________
+Expected result when collection is missing: __________
+Observed test outcomes: __________
+Revised error query: __________
+
+Latency query before: __________
+Selected request population and time window: __________
+Expected result for the changed input: __________
+Expected behavior when required measurements are missing: __________
+Observed test outcomes: __________
+Revised latency query, if needed: __________
+
+Keep the original query, revised query, test inputs, expectations, and actual test outcome together.
+
+Verified course plan date: 2026-11-04

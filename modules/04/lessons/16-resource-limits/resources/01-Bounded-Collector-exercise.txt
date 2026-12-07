@@ -1,0 +1,189 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 16: Resource limits
+Resource: Bounded Collector exercise
+Purpose: Complete files for the isolated, repeatable queue-and-memory demonstration.
+
+Save each section below as the filename shown, with all files in one directory. The pinned Collector image and its configuration syntax are grounded in the Collector’s official release and component documentation. ([github.com](https://github.com/open-telemetry/opentelemetry-collector/releases?after=v0.10.0&utm_source=openai))
+
+FILE: compose.yaml
+services:
+  sink:
+    image: python:3.12.15-slim-trixie
+    command: ["python", "/app/sink.py"]
+    volumes:
+      - ./sink.py:/app/sink.py:ro
+
+  collector:
+    image: otel/opentelemetry-collector:0.164.0
+    command: ["--config=/etc/otelcol/config.yaml"]
+    environment:
+      GOMEMLIMIT: 320MiB
+    mem_limit: 512m
+    volumes:
+      - ./collector.yaml:/etc/otelcol/config.yaml:ro
+    depends_on:
+      - sink
+
+  load:
+    image: python:3.12.15-slim-trixie
+    profiles: ["tools"]
+    command: ["python", "/app/load.py"]
+    volumes:
+      - ./load.py:/app/load.py:ro
+    depends_on:
+      - collector
+
+  monitor:
+    image: python:3.12.15-slim-trixie
+    profiles: ["tools"]
+    command: ["python", "/app/inspect.py"]
+    volumes:
+      - ./inspect.py:/app/inspect.py:ro
+    depends_on:
+      - collector
+
+FILE: collector.yaml
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  memory_limiter:
+    check_interval: 1s
+    limit_mib: 400
+    spike_limit_mib: 80
+  batch:
+    send_batch_size: 10
+    send_batch_max_size: 10
+    timeout: 1s
+
+exporters:
+  otlp_http:
+    endpoint: http://sink:4318
+    encoding: json
+    compression: none
+    sending_queue:
+      enabled: true
+      num_consumers: 1
+      sizer: requests
+      queue_size: 16
+
+service:
+  telemetry:
+    metrics:
+      readers:
+        - pull:
+            exporter:
+              prometheus:
+                host: 0.0.0.0
+                port: 8888
+                without_type_suffix: true
+                without_units: true
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [memory_limiter, batch]
+      exporters: [otlp_http]
+
+FILE: sink.py
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from time import sleep
+
+class Handler(BaseHTTPRequestHandler):
+    def do_POST(self):
+        length = int(self.headers.get('Content-Length', '0'))
+        self.rfile.read(length)
+        sleep(0.12)
+        body = b'{}'
+        self.send_response(200)
+        self.send_header('Content-Type', 'application/json')
+        self.send_header('Content-Length', str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def log_message(self, format, *args):
+        pass
+
+HTTPServer(('0.0.0.0', 4318), Handler).serve_forever()
+
+FILE: load.py
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
+import json
+import time
+import uuid
+
+URL = 'http://collector:4318/v1/traces'
+
+def send_one(_):
+    trace_id = uuid.uuid4().hex
+    span_id = uuid.uuid4().hex[:16]
+    start = time.time_ns()
+    payload = {
+        'resourceSpans': [{
+            'resource': {'attributes': [
+                {'key': 'service.name', 'value': {'stringValue': 'bounded-demo'}}
+            ]},
+            'scopeSpans': [{'spans': [{
+                'traceId': trace_id,
+                'spanId': span_id,
+                'name': 'bounded-work',
+                'startTimeUnixNano': str(start),
+                'endTimeUnixNano': str(start + 1000000)
+            }]}]
+        }]
+    }
+    data = json.dumps(payload).encode('utf-8')
+    request = Request(URL, data=data,
+                      headers={'Content-Type': 'application/json'})
+    try:
+        with urlopen(request, timeout=10) as response:
+            return str(response.status)
+    except HTTPError as error:
+        return str(error.code)
+    except URLError as error:
+        return 'connection error: ' + str(error.reason)
+    except TimeoutError:
+        return 'timeout'
+
+with ThreadPoolExecutor(max_workers=12) as pool:
+    results = Counter(pool.map(send_one, range(1200)))
+for outcome, count in sorted(results.items()):
+    print(outcome, count)
+
+FILE: inspect.py
+from urllib.request import urlopen
+import time
+
+names = (
+    'otelcol_exporter_queue_capacity',
+    'otelcol_exporter_queue_size',
+    'otelcol_process_runtime_heap_alloc_bytes',
+    'otelcol_process_memory_rss',
+    'otelcol_processor_refused_spans',
+    'otelcol_exporter_enqueue_failed_spans',
+)
+
+for sample in range(20):
+    print('sample', sample + 1, flush=True)
+    try:
+        with urlopen('http://collector:8888/metrics', timeout=3) as response:
+            lines = response.read().decode('utf-8').splitlines()
+        for name in names:
+            matches = [line for line in lines
+                       if line.startswith(name + '{')
+                       or line.startswith(name + ' ')]
+            if matches:
+                for line in matches:
+                    print(line, flush=True)
+            else:
+                print(name, 'not emitted in this snapshot', flush=True)
+    except Exception as error:
+        print('metrics read error:', error, flush=True)
+    time.sleep(0.5)
+
+
+Verified course plan date: 2026-11-04

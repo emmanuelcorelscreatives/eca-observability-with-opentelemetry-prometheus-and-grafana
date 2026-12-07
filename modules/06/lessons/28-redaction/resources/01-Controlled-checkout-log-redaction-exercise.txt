@@ -1,0 +1,102 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 28: Redaction
+Resource: Controlled checkout log-redaction exercise
+Purpose: Provide a runnable Python example with invented sensitive inputs, an approved-field log builder, and checks of both retained diagnostic fields and excluded values.
+
+Save the following as redact_logs.py. Run python3 redact_logs.py on macOS or Linux, or py -3 redact_logs.py on Windows.
+
+import json
+import logging
+import sys
+
+EVENT_LEVEL = {
+    "checkout.payment_timeout": "ERROR",
+    "checkout.request_complete": "INFO",
+}
+
+
+def safe_event(raw):
+    event = raw["event"]
+    if event not in EVENT_LEVEL:
+        raise ValueError("Unknown log event")
+
+    clean = {
+        "event": event,
+        "level": EVENT_LEVEL[event],
+        "service": "checkout-api",
+        "route": "/checkout",
+        "status_code": int(raw["status_code"]),
+        "duration_ms": int(raw["duration_ms"]),
+        "trace_id": raw["trace_id"],
+        "span_id": raw["span_id"],
+    }
+    if event == "checkout.payment_timeout":
+        clean["failure_kind"] = "upstream_timeout"
+    return clean
+
+
+raw_events = [
+    {
+        "event": "checkout.payment_timeout",
+        "status_code": 502,
+        "duration_ms": 1842,
+        "trace_id": "0123456789abcdef0123456789abcdef",
+        "span_id": "0123456789abcdef",
+        "headers": {"Authorization": "Bearer demo-token-7429"},
+        "request_body": {
+            "email": "ada@example.test",
+            "password": "demo-pass-913",
+        },
+        "url": "/checkout?email=ada@example.test",
+        "exception": "timeout for Bearer demo-token-7429",
+    },
+    {
+        "event": "checkout.request_complete",
+        "status_code": 200,
+        "duration_ms": 141,
+        "trace_id": "fedcba9876543210fedcba9876543210",
+        "span_id": "fedcba9876543210",
+        "headers": {"Cookie": "session=demo-session-880"},
+        "request_body": {"note": "Deliver at side door"},
+    },
+]
+
+safe_events = [safe_event(item) for item in raw_events]
+required_keys = {
+    "event", "level", "service", "route", "status_code",
+    "duration_ms", "trace_id", "span_id",
+}
+assert set(safe_events[0]) == required_keys | {"failure_kind"}
+assert set(safe_events[1]) == required_keys
+assert safe_events[0]["status_code"] == 502
+assert safe_events[1]["status_code"] == 200
+
+extra = {
+    **raw_events[0],
+    "debug_payload": {"api_key": "demo-key-558"},
+}
+assert set(safe_event(extra)) == required_keys | {"failure_kind"}
+checked_text = json.dumps(safe_events) + json.dumps(safe_event(extra))
+for excluded in (
+    "demo-token-7429", "demo-pass-913", "ada@example.test",
+    "demo-session-880", "Deliver at side door", "demo-key-558",
+    "headers", "request_body", "url", "exception", "debug_payload",
+):
+    assert excluded not in checked_text
+print("Redaction checks passed", file=sys.stderr)
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(message)s",
+    stream=sys.stdout,
+)
+logger = logging.getLogger("checkout_api")
+for event in safe_events:
+    severity = logging.ERROR if event["level"] == "ERROR" else logging.INFO
+    logger.log(severity, json.dumps(event, separators=(",", ":")))
+
+Expected standard-output JSON lines for this fixed example:
+{"event":"checkout.payment_timeout","level":"ERROR","service":"checkout-api","route":"/checkout","status_code":502,"duration_ms":1842,"trace_id":"0123456789abcdef0123456789abcdef","span_id":"0123456789abcdef","failure_kind":"upstream_timeout"}
+{"event":"checkout.request_complete","level":"INFO","service":"checkout-api","route":"/checkout","status_code":200,"duration_ms":141,"trace_id":"fedcba9876543210fedcba9876543210","span_id":"fedcba9876543210"}
+The separate standard-error confirmation is: Redaction checks passed
+
+Verified course plan date: 2026-11-04

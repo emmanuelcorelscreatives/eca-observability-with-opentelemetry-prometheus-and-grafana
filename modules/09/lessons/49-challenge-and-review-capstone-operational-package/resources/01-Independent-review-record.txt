@@ -1,0 +1,23 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 49: Challenge and review: Capstone operational package
+Resource: Independent review record
+Purpose: Capture a changed condition, its effect on acceptance, the correction, and an independent retest without inventing results.
+
+Package revision: [actual revision]
+Reviewer and review date: [fill]
+Starting document: [fill]
+Access and tools available to reviewer: [fill]
+Original documented input or condition: [fill]
+One changed input or access condition: [fill]
+Conditions held fixed: [fill]
+First instruction that cannot be followed, if any: [quote instruction and location]
+Actual observation and permitted evidence: [fill after review; omit secrets]
+Acceptance condition affected: [fill]
+Status of each relevant condition: [completed / blocked / not checked, with evidence]
+Cause of reproducibility gap: [missing instruction, missing access route, evidence mismatch, or other observed cause]
+Targeted correction and changed files: [fill]
+Restricted-condition retest, reviewer, date, observation: [pending until performed]
+Authorized live retest, reviewer, date, observation: [pending until performed]
+Remaining limitation or authorized alternative: [fill]
+Final acceptance decision and supporting revision: [fill only after required checks]
+
+Verified course plan date: 2026-11-04

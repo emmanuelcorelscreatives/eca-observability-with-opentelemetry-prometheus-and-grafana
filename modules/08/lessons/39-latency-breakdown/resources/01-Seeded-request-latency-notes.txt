@@ -1,0 +1,21 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 39: Latency breakdown
+Resource: Seeded-request latency notes
+Purpose: Record trace observations separately from the suspected cause while preserving the baseline request identity.
+
+Baseline request and route: __________
+Baseline test conditions and run identifier: __________
+Trace ID: __________
+Root operation and displayed duration: __________
+Part of trace leading to the measured response: __________
+Candidate service boundary or operation: __________
+Caller-side span and displayed duration: __________
+Receiving-side span and displayed duration, if present: __________
+Relevant child spans and displayed durations: __________
+Repeated attempts observed? Record the span evidence, status, events, or resend attribute: __________
+Interval between attempts, if visible: __________
+Time not explained by displayed child spans: __________
+Direct timing observation: __________
+Possible cause, phrased as a question: __________
+Boundary to examine with a controlled change: __________
+
+Verified course plan date: 2026-11-04

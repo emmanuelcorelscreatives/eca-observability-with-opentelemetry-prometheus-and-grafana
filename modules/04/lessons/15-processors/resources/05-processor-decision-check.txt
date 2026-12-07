@@ -1,0 +1,15 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 15: Processors
+Resource: processor-decision-check
+Purpose: Record the intended effect of each processor against observations from the two runs.
+
+Before processing: inspect debug output for GET /checkout, POST /reserve, GET /healthz, service.name=checkout-api, and the absence of deployment.environment.name.
+
+Filter: drop only a span named GET /healthz whose resource service.name is checkout-api. The sample health span has a separate trace ID. Confirm the checkout parent and child remain.
+
+Enrichment: insert deployment.environment.name=local when that resource key is absent. Existing values are not replaced by insert. Confirm service.name remains checkout-api.
+
+Batch: process after filtering and enrichment. send_batch_size=3 is a send trigger, not an exact batch-size guarantee; timeout=2s permits a smaller pending batch to be sent. Confirm the surviving spans retain their trace IDs, span IDs, and parent relationship.
+
+If the observations differ, inspect actual receiver response, Collector startup errors, the ordered service.pipelines.traces.processors list, and actual debug output before revising the decision.
+
+Verified course plan date: 2026-11-04

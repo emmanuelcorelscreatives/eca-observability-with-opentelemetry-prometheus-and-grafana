@@ -1,0 +1,90 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 46: Handover
+Resource: Operations handover guide
+Purpose: Copy into the project as docs/operations.md, then replace every bracketed field with a checked project-specific value.
+
+# Operations handover
+
+Replace every bracketed field before handing this guide to another person. Keep credentials and customer payloads out of this file.
+
+## Scope and access
+- Applicable checkout, tag, or release: [value]
+- Environment covered: [local, shared, or both; specify]
+- Documented startup instructions: [repository-relative path]
+- Required local tools: [tools]
+- Shared Grafana entry point: [approved internal address or navigation route]
+- Required permissions: [dashboard folder, alert rules, and relevant data sources]
+- Approved way to request access and obtain secrets: [procedure or internal reference; no secret values]
+
+## Start and check
+- Start the stack: [exact command or path to existing instructions]
+- Expected service names: [names from the active launcher]
+- Check service status: [command; for a Compose project, docker compose ps --all]
+- Where to inspect service errors: [command or interface route]
+
+## Collector
+- Loaded configuration: [repository-relative path; confirm against the launcher]
+- Trace pipeline: [receiver -> relevant processors -> exporter -> backend, if enabled]
+- Metric pipeline: [receiver -> relevant processors -> exporter -> backend, if enabled]
+- Log pipeline: [receiver -> relevant processors -> exporter -> backend, if enabled]
+- Collector status and error check: [command or interface route]
+- Credential-bearing exporter settings: [approved secret reference only]
+
+## Prometheus and saved queries
+- Loaded Prometheus configuration: [path confirmed against the running process]
+- Relevant scrape job or jobs: [names]
+- Prometheus entry point: [approved internal address or navigation route]
+- First collection check: Status -> Target health; inspect the relevant targets before interpreting an empty query.
+
+| Question | Maintained query location: file or dashboard/panel | Data source | Service or journey selection | Time range | Expected unit |
+| --- | --- | --- | --- | --- | --- |
+| Request volume | [location] | [source] | [selection] | [range] | [unit] |
+| Errors | [location] | [source] | [selection] | [range] | [unit] |
+| Latency | [location] | [source] | [selection] | [range] | [unit] |
+
+## Dashboard
+- Dashboard name and folder: [exact names]
+- Internal viewing link: [link copied from the authorized Grafana instance]
+- Link time range: [fixed interval for recorded evidence, or relative interval for live use]
+- Initial service or journey variable: [selection]
+- First panels to inspect: [panel names]
+- Provisioned dashboard file, if applicable: [repository-relative path]
+- Access needed to view panels and query their data: [permissions]
+
+## Alert
+- Exact rule name and location: [name and Grafana folder or internal rule link]
+- Condition's purpose and evaluation duration: [description]
+- Linked investigation dashboard or panel: [location]
+- Notification route: [named contact point OR matching notification policy and contact point]
+- Rule state and event history: Alerts & IRM -> Alerting -> Alert rules -> [exact rule]
+- Recorded alert-test evidence, if any: [dated evidence reference; not proof of current delivery]
+
+## Investigation route
+1. Open [dashboard] and choose [service or journey] and the event's time interval. Compare request volume, errors, and latency.
+2. If expected metric data is missing, inspect the relevant targets in Prometheus Target health before interpreting the panel.
+3. Open the project's trace entry point: [backend and working link or route]. Carry over [time interval and service identity]; select the relevant request trace.
+4. Open the project's log entry point: [backend and working link or route]. Search using the trace identifier and the same event interval; note any additional sign-in requirement.
+5. Consult the coverage review at [path]. State any uninstrumented boundary or sampling limit alongside a conclusion that depends on it.
+
+## Recorded evidence
+- Date and time zone: [value]
+- Environment and checkout: [values]
+- Exercise or result type: [simulated, controlled test, or other accurate label]
+- Selected time range and service: [values]
+- Evidence file or authorized internal link: [location]
+- What this record demonstrates: [specific observed result]
+
+## Live checks
+- Service status: [command or route]
+- Prometheus target health: [route]
+- Dashboard panels: [internal dashboard link and current time-range selection]
+- Grafana alert-rule state and history: [rule location]
+
+## Reader test
+- [ ] Every named configuration path exists in the specified checkout and is loaded by the active process.
+- [ ] Every saved query opens with its stated data source, selection, range, and unit.
+- [ ] An authorized reader can open the dashboard, alert rule, and underlying data sources.
+- [ ] The trace and log entry points support the written investigation route.
+- [ ] No credential or unnecessary customer content appears in this guide.
+- [ ] Recorded evidence has a date, environment, result type, and working location; it is not presented as live health.
+
+Verified course plan date: 2026-11-04

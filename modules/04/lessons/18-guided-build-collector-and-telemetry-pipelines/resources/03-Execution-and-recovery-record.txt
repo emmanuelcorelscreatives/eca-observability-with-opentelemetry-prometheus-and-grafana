@@ -1,0 +1,47 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 18: Guided build: Collector and telemetry pipelines
+Resource: Execution and recovery record
+Purpose: Keep the test input, application response, backend checks, and recovery outcome distinct.
+
+From collector-lab, run these commands in order; inspect the actual results after each step:
+
+```text
+docker compose config -q
+docker compose up -d
+docker compose ps
+python3 probe.py baseline
+docker compose logs --since=2m collector
+docker compose pause jaeger
+docker compose ps
+python3 probe.py outage
+docker compose logs --since=2m collector
+docker compose unpause jaeger
+docker compose ps
+python3 probe.py recovery
+docker compose logs --since=2m collector
+```
+
+Check Prometheus target health at http://localhost:9090/targets and query course_pipeline_probe at http://localhost:9090. Search service pipeline-probe at http://localhost:16686 and compare each found trace identifier with probe-inputs.jsonl. On the Collector-internal scrape job, inspect otelcol_exporter_queue_size, otelcol_exporter_send_failed_spans, and any relevant failed-enqueue measurement that the running Collector exposes.
+
+Save as recovery-record.txt and replace every blank with an observation, or write 'not observed':
+
+Collector image tag: ____
+Prometheus image tag: ____
+Jaeger image tag: ____
+Traces destination: ____
+Metrics destination and scrape target: ____
+Logs destination: ____
+Application journey and exact request used: ____
+Application response before pause: ____
+Application response during pause: ____
+Baseline probe: send time ____; trace ID ____; Collector responses ____; trace in Jaeger ____; metric in Prometheus ____; log in Collector output ____.
+Jaeger pause time and observed service state: ____
+Outage probe: send time ____; trace ID ____; Collector responses ____; trace in Jaeger during pause ____; metric in Prometheus ____; log in Collector output ____; exporter errors or queue observation ____.
+Jaeger unpause time and observed service state: ____
+Outage trace after unpause: exact ID found ____; observation time ____.
+Recovery probe: send time ____; trace ID ____; Collector responses ____; trace in Jaeger ____; metric in Prometheus ____; log in Collector output ____.
+Conclusion about application response: ____
+Conclusion about delayed, recovered, or unobserved trace telemetry: ____
+
+Pausing and unpausing one Compose service leaves the other configured services running. Collector send failures can indicate retries rather than permanent loss; use destination observations and the recorded identifier to establish what recovered. ([docs.docker.com](https://docs.docker.com/reference/cli/docker/compose/pause/))
+
+Verified course plan date: 2026-11-04

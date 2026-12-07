@@ -1,0 +1,16 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 49: Challenge and review: Capstone operational package
+Resource: Final package review checklist
+Purpose: Guide the independent submission decision while keeping required acceptance conditions separate from a numeric score.
+
+Starting point: Can a new reviewer find the first instruction without verbal help?
+Revision: Do the application, handover, evidence, and correction record refer to the submitted revision?
+Access: Are required permissions and an authorized contact named? Is restricted access recorded rather than bypassed?
+Evidence: Can the reviewer distinguish packaged historical evidence from a new live observation?
+Changed condition: Was one input or access condition changed while other test conditions stayed fixed?
+Correction: Does the edit address the first blocked instruction or unsupported conclusion?
+Retest: Did an independent person follow the corrected path and record what actually happened?
+Integrity: Are secrets excluded, unsupported claims removed, and required checks left pending until performed?
+Scoring: Subject competence /25; working integration /25; validation and failure handling /25; decision quality /15; handover and repeatability /10. Suggested threshold: 70/100, plus all course-specific acceptance conditions. A numeric threshold does not clear an unresolved required condition or material integrity error.
+Submission: Include the instrumented application and concise diagnosis/runbook pack, with the correction record and permitted evidence.
+
+Verified course plan date: 2026-11-04

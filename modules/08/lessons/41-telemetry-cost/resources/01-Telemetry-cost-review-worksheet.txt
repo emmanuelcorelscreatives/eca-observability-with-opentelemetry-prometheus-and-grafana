@@ -1,0 +1,41 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 41: Telemetry cost
+Resource: Telemetry cost review worksheet
+Purpose: Record the value, observed cost evidence, and retention decision for the existing investigation without changing its workload.
+
+Investigation and observation time: ______
+Workload and test conditions kept unchanged: ______
+
+METRICS
+Question answered: ______
+Application job and instance(s): ______
+Observed samples per scrape, by instance: ______
+Effective scrape interval in seconds: ______
+Approximate samples per second: sum of observed samples per scrape / scrape interval = ______ (estimate)
+Approximate samples per day: estimated samples per second × 86,400 = ______ (estimate, assuming steady conditions and successful scrapes)
+Request-duration bucket metric, if present: ______
+Observed bucket-series count: ______
+Dimensions used in the investigation: ______
+Configured metric retention time and any size limit: ______
+
+TRACES
+Question answered and useful spans: ______
+Useful attributes: ______
+Documented collection or sampling setting: ______
+Measured ingest volume, if available; otherwise write 'unquantified': ______
+Configured trace retention: ______
+
+LOGS
+Question answered and useful events: ______
+Fields used to correlate the request: ______
+Measured ingest volume, if available; otherwise write 'unquantified': ______
+Configured log retention: ______
+
+DECISION
+Keep or adjust: ______
+Evidence supporting the decision: ______
+Cost accepted or expected to fall: ______
+Diagnostic capability that must remain: ______
+Configured change actually applied today, if any; otherwise write 'none': ______
+Retention window needed for a typical investigation, and any mismatch: ______
+
+Verified course plan date: 2026-11-04

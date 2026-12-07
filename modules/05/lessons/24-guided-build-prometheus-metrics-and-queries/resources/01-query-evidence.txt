@@ -1,0 +1,73 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 24: Guided build: Prometheus metrics and queries
+Resource: query-evidence.txt
+Purpose: Reusable record for the request-volume, error, latency, and collection-health checks demonstrated in the lesson.
+
+Worked-example mapping
+Service/job: checkout-api
+Selected route: /checkout
+Request counter: http_requests_total
+Counter labels used: job, route, status
+Classic duration histogram: http_request_duration_seconds
+Error definition: completed responses with status in the 500 range
+Window: 5m
+
+Before running the queries, replace the worked-example names and labels with the names in your metric plan. Keep the same service, route, event boundary, and window across the measurement queries.
+
+Workload record
+Start and end time, including time zone: ____________________
+Request method and selected route: ____________________
+How requests were repeated: ____________________
+Matching completed requests counted independently: ______
+Matching 500-range responses counted independently: ______
+Expected instances: ____________________
+
+Collection-health record
+Prometheus target entries present: ____________________
+Each expected target healthy during the workload? ______
+Latest scrape times: ____________________
+Raw request series present and advancing? ______
+Histogram bucket series present and advancing? ______
+Collection gaps or missing instances: ____________________
+
+1. Completed request rate
+sum(rate(http_requests_total{job="checkout-api",route="/checkout"}[5m]))
+Unit: requests per second. Includes every status and matching instance.
+Expected: moves with matching completed-request traffic.
+Evaluation time: ______  Observed result: ______  Comparison with workload: ______
+
+2. Estimated completed requests in the window
+sum(increase(http_requests_total{job="checkout-api",route="/checkout"}[5m]))
+Unit: estimated requests per five minutes. Fractional results are possible.
+Expected: broadly consistent with independently counted matching requests when the periods align.
+Evaluation time: ______  Observed result: ______  Comparison with workload: ______
+
+3. Server-error rate
+sum(rate(http_requests_total{job="checkout-api",route="/checkout",status=~"5.."}[5m]))
+Unit: server-error responses per second. An empty result is not proof of zero errors.
+Evaluation time: ______  Observed result or unavailable state: ______
+
+4. Server-error fraction
+sum(rate(http_requests_total{job="checkout-api",route="/checkout",status=~"5.."}[5m])) / sum(rate(http_requests_total{job="checkout-api",route="/checkout"}[5m]))
+Unit: fraction; multiply a valid fraction by 100 to express percent.
+Denominator: all matching completed requests, not just successful requests.
+Expected: error responses divided by all matching completed responses.
+Evaluation time: ______  Observed result or unavailable state: ______
+Numerator series present? ______  Denominator present and nonzero? ______
+
+5. Estimated 95th-percentile duration
+histogram_quantile(0.95,sum by (le) (rate(http_request_duration_seconds_bucket{job="checkout-api",route="/checkout"}[5m])))
+Unit: seconds. Classic-histogram estimate for matching recorded durations.
+Evaluation time: ______  Observed result or unavailable state: ______
+Expected instances and buckets, including +Inf, present? ______
+
+6. Histogram observation-rate cross-check
+sum(rate(http_request_duration_seconds_count{job="checkout-api",route="/checkout"}[5m]))
+Unit: recorded durations per second.
+Evaluation time: ______  Observed result: ______
+Comparison with request rate; explanation of any difference: ______
+
+Illustrative arithmetic only—not observed Prometheus results: 120 matching completed requests across five minutes imply roughly 120 / 300 = 0.4 requests per second. If 6 of those 120 responses are server errors, the independently counted error fraction is 6 / 120 = 0.05, or 5 percent. Scrape timing, other traffic, and mismatched test boundaries may make live query results differ.
+
+Views to carry forward: request rate, five-minute request volume, server-error fraction, estimated 95th-percentile duration in seconds, and collection health. Leave an observed field unfilled or mark it unavailable when data is absent; never replace absence with an assumed zero.
+
+Verified course plan date: 2026-11-04

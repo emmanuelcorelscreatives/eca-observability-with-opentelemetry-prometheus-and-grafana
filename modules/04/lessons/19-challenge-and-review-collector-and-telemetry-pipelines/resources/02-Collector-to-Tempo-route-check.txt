@@ -1,0 +1,35 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 19: Challenge and review: Collector and telemetry pipelines
+Resource: Collector-to-Tempo route check
+Purpose: Provide the concrete commands and configuration lines used in the controlled endpoint example.
+
+Run from the directory containing the existing Compose project:
+
+docker compose config --services
+docker compose ps
+read -r COLLECTOR_SERVICE
+read -r APP_URL
+date -u
+curl -i "$APP_URL"
+docker compose logs --since=5m "$COLLECTOR_SERVICE"
+
+In the mounted Collector YAML, inspect both the exporter definition and its membership in the traces pipeline. The example's changed exporter line is:
+
+exporters:
+  otlp_http/tempo:
+    endpoint: http://tempo:3200
+
+For a Tempo OTLP HTTP receiver reachable at tempo:4318 on the Compose network, restore only the endpoint line:
+
+    endpoint: http://tempo:4318
+
+Apply and verify:
+
+docker compose up -d --force-recreate "$COLLECTOR_SERVICE"
+docker compose ps
+docker compose logs --since=5m "$COLLECTOR_SERVICE"
+date -u
+curl -i "$APP_URL"
+
+The Collector's OTLP HTTP exporter adds /v1/traces to its base endpoint. ([github.com](https://github.com/open-telemetry/opentelemetry-collector/blob/main/exporter/otlphttpexporter/README.md?utm_source=openai)) Tempo's query API commonly uses port 3200; OTLP HTTP trace ingestion must be configured on a reachable receiver, shown here on port 4318. ([grafana.com](https://grafana.com/docs/tempo/latest/configuration/?utm_source=openai)) The Collector exposes receiver and exporter observations through internal telemetry; compare them over the same request interval when available. ([opentelemetry.io](https://opentelemetry.io/docs/collector/internal-telemetry/?utm_source=openai)) Grafana Explore's Tempo Search accepts a service-name filter and searches within the selected time range. ([grafana.com](https://grafana.com/docs/grafana/latest/datasources/tempo/query-editor/traceql-search/?utm_source=openai))
+
+Verified course plan date: 2026-11-04

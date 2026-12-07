@@ -1,0 +1,107 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 18: Guided build: Collector and telemetry pipelines
+Resource: Collector lab configuration
+Purpose: Four runnable files for the local Collector, Jaeger, and Prometheus path.
+
+Create a directory named collector-lab and save each block under the indicated filename.
+
+compose.yaml
+```yaml
+services:
+  collector:
+    image: otel/opentelemetry-collector-contrib:0.160.0
+    command: ["--config=/etc/otelcol/collector.yaml"]
+    volumes:
+      - ./collector.yaml:/etc/otelcol/collector.yaml:ro
+    ports:
+      - "127.0.0.1:4318:4318"
+    depends_on:
+      - jaeger
+  jaeger:
+    image: cr.jaegertracing.io/jaegertracing/jaeger:2.22.0
+    ports:
+      - "127.0.0.1:16686:16686"
+  prometheus:
+    image: prom/prometheus:v3.15.1
+    command: ["--config.file=/etc/prometheus/prometheus.yml"]
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    ports:
+      - "127.0.0.1:9090:9090"
+    depends_on:
+      - collector
+```
+
+collector.yaml
+```yaml
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318
+processors:
+  memory_limiter:
+    check_interval: 1s
+    limit_mib: 128
+    spike_limit_mib: 32
+  batch:
+    timeout: 1s
+    send_batch_size: 32
+exporters:
+  otlp/jaeger:
+    endpoint: jaeger:4317
+    tls:
+      insecure: true
+    timeout: 2s
+    sending_queue:
+      enabled: true
+      queue_size: 64
+      num_consumers: 1
+    retry_on_failure:
+      enabled: true
+      initial_interval: 1s
+      max_interval: 5s
+      max_elapsed_time: 45s
+  prometheus:
+    endpoint: 0.0.0.0:9464
+  debug:
+    verbosity: detailed
+service:
+  telemetry:
+    metrics:
+      readers:
+        - pull:
+            exporter:
+              prometheus:
+                host: 0.0.0.0
+                port: 8888
+  pipelines:
+    traces:
+      receivers: [otlp]
+      processors: [memory_limiter, batch]
+      exporters: [otlp/jaeger]
+    metrics:
+      receivers: [otlp]
+      processors: [memory_limiter, batch]
+      exporters: [prometheus]
+    logs:
+      receivers: [otlp]
+      processors: [memory_limiter, batch]
+      exporters: [debug]
+```
+
+prometheus.yml
+```yaml
+global:
+  scrape_interval: 5s
+scrape_configs:
+  - job_name: collector-app-metrics
+    static_configs:
+      - targets: ["collector:9464"]
+  - job_name: collector-internal
+    static_configs:
+      - targets: ["collector:8888"]
+```
+
+The trace destination uses Jaeger's container-network address. The metrics exporter exposes an endpoint for Prometheus to scrape, while the debug exporter writes the test logs to Collector output. The internal metrics endpoint is a separate scrape target. ([opentelemetry.io](https://opentelemetry.io/docs/collector/architecture/?utm_source=openai))
+
+Verified course plan date: 2026-11-04

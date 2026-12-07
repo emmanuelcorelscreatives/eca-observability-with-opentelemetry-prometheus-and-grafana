@@ -1,0 +1,22 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 15: Processors
+Resource: processor-lab-baseline.yaml
+Purpose: Direct receiver-to-debug configuration for inspecting the sample before processing.
+
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318
+
+exporters:
+  debug:
+    verbosity: detailed
+
+service:
+  pipelines:
+    traces:
+      receivers: [otlp]
+      exporters: [debug]
+
+
+Verified course plan date: 2026-11-04

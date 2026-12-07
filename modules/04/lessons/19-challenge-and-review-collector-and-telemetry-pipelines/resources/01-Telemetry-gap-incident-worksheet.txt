@@ -1,0 +1,36 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 19: Challenge and review: Collector and telemetry pipelines
+Resource: Telemetry-gap incident worksheet
+Purpose: Keep application behavior, pipeline evidence, backend observations, and the repair decision separate.
+
+Selected journey and saved request address:
+Expected application response:
+Service name from baseline:
+
+BEFORE THE CHANGE
+Request time and response:
+Collector receipt evidence, with time:
+Exporter evidence, with time:
+Backend search or trace-ID result, including time range and filter:
+
+DURING THE GAP
+Changed configuration line:
+Request time and response:
+Collector receipt evidence, with time:
+Exporter evidence, with time:
+Backend search result or exact access error:
+What this evidence supports:
+What remains unknown:
+
+AFTER RESTORATION
+Restored configuration line:
+Collector restart and configuration check:
+New request time and response:
+Collector receipt and exporter evidence:
+Fresh backend result, with time range and filter:
+
+Decision in one sentence:
+Follow-up owner or authorized backend check, if needed:
+
+Independent exercise: configure your existing pipeline; record a request before temporarily breaking one exporter, another during the break, and a new request after restoring it. Preserve all three application responses separately from the Collector and backend results. Finish with the restored configuration and its verification.
+
+Verified course plan date: 2026-11-04

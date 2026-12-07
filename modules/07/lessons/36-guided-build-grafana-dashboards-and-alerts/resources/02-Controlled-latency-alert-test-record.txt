@@ -1,0 +1,27 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 36: Guided build: Grafana dashboards and alerts
+Resource: Controlled latency-alert test record
+Purpose: Record reproducible observations without representing simulated latency as an application measurement.
+
+TEST KIND: Simulated latency input using Grafana TestData, CSV Metric Values. Not an observed slow application request.
+Rule and Grafana environment: __________
+Original Prometheus source and exact query saved before test: __________
+Threshold: 0.75 seconds
+Evaluation interval: 30 seconds
+Pending period: 1 minute
+Reduction: Last
+Baseline String Input: 0.25
+Baseline evaluation timestamp, value, state: __________
+Controlled breach String Input: 0.90
+First above-threshold evaluation timestamp and state: __________
+Later evaluation timestamp and state: __________
+Sandbox notification observed, if any: __________
+Recovery String Input: 0.25
+Recovery evaluation timestamp and state: __________
+Prometheus source and original query restored and previewed: __________
+Final live rule state and evaluation timestamp: __________
+Dashboard-panel link checked: __________
+Runbook link and concrete first action checked: __________
+Dashboard export location: __________
+Alert-rule export location: __________
+
+Verified course plan date: 2026-11-04

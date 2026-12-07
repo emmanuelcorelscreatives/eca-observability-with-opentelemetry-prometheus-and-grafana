@@ -1,0 +1,23 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 48: Guided build: Capstone operational package
+Resource: Submission self-review and assessment rubric
+Purpose: A reviewer-oriented completion test that distinguishes a complete package from a plausible-looking one.
+
+Self-review — mark each only after checking it:
+[ ] The revision and any local changes describe the code actually tested.
+[ ] A fresh operator can follow START-HERE without an unlisted secret or missing file.
+[ ] Setup evidence records observed results, not just intended commands.
+[ ] The primary and negative records retain their original methods and inputs and state both expected and observed behavior.
+[ ] Every trace, metric, and log reference can be tied to the stated request or clearly identified time window.
+[ ] Diagnosis separates observation, explanation, and remaining uncertainty.
+[ ] The correction and repeat check have their own recorded observations and times.
+[ ] All links resolve; service names, paths, owners, and configuration references agree across documents.
+[ ] Evidence contains no credentials or unnecessary customer content.
+
+Assessment rubric — use each line as a pass/revise decision:
+Reproducibility: pass if the guide identifies the tested revision and provides executable launch and request steps with observed evidence; otherwise revise.
+Internal consistency: pass if documents and executable files agree on names, paths, methods, expectations, and ownership; otherwise revise.
+Investigative support: pass if the claim in the diagnosis has a traceable path to request evidence and code, configuration, or data, with limits stated; otherwise revise.
+Operational handover: pass if the runbook gives a concrete first action and verification step and the handover names an owner or an explicit ownership action; otherwise revise.
+Negative case and repeatability: pass if the expected negative behavior is distinguished from an outage and a fresh post-correction check is recorded; otherwise revise.
+
+Verified course plan date: 2026-11-04

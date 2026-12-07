@@ -1,0 +1,11 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 30: Guided build: Logs and cross-signal diagnosis
+Resource: Trace-to-log query pattern
+Purpose: Provide a copyable search pattern for an existing Loki stream with JSON log lines.
+
+In Grafana Explore, select Loki and set a time range around the chosen trace. Replace SERVICE with the actual service_name label value and TRACE_ID with the full ID copied from Tempo:
+
+{service_name="SERVICE"} | json | trace_id="TRACE_ID"
+
+If the existing stream label or JSON field has a different name, substitute its actual name. Inspect a returned event and confirm the full trace ID, service, and timestamp before using it as evidence. Keep trace IDs out of Loki stream labels.
+
+Verified course plan date: 2026-11-04

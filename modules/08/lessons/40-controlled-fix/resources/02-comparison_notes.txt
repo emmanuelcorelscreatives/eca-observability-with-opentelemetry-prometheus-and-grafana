@@ -1,0 +1,47 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 40: Controlled fix
+Resource: comparison_notes.txt
+Purpose: Keep the change, matched test conditions, observations, and remaining uncertainty together without inventing results.
+
+Suspected cause and evidence from the request breakdown:
+
+One targeted change:
+
+How to revert it:
+
+Request path and fixed inputs:
+
+Environment and Python version:
+
+Dependency conditions:
+
+Load: sequential; warm-ups: 5; measured requests per run: 40
+
+Measurement: client-side completed-response duration in milliseconds
+Median: middle of 40 measured durations
+95th percentile: 38th value after sorting 40 durations
+
+Before mode and raw file: serial; before.csv
+Before response status and content checks:
+Before median and 95th percentile:
+
+After mode and raw file: parallel; after.csv
+After response status and content checks:
+After median and 95th percentile:
+
+Observed change under these conditions:
+Does the changed boundary behave as predicted?
+Other changes or competing activity during either run:
+Remaining uncertainty, including untested workloads:
+Decision: retain, repeat, or revert; reason:
+
+Local run, using Python 3.12. Keep the server running in one terminal and use a second terminal for measurements.
+Terminal 1: python3.12 controlled_fix.py serve serial
+Terminal 2: python3.12 controlled_fix.py measure before.csv
+Stop the server with Control-C.
+Terminal 1: python3.12 controlled_fix.py serve parallel
+Terminal 2: python3.12 controlled_fix.py measure after.csv
+Terminal 2: python3.12 controlled_fix.py compare before.csv after.csv
+On Windows with the Python launcher, replace python3.12 with py -3.12 in each command.
+
+
+Verified course plan date: 2026-11-04

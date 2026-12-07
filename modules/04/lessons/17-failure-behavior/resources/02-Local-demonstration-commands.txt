@@ -1,0 +1,32 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 17: Failure behavior
+Resource: Local demonstration commands
+Purpose: Provide the repeatable request and container commands used in the demonstration.
+
+Run in the already-started OpenTelemetry Demo stack with observability services. The terminal commands use a POSIX-style shell; Docker commands also work from a Docker Desktop terminal on Windows.
+
+Baseline or follow-up request:
+date -u
+curl -sS -o /dev/null -w "HTTP %{http_code}\n" http://localhost:8080/
+
+Interrupt only the trace destination:
+date -u
+docker stop jaeger
+docker ps -a --filter name=jaeger
+
+Inspect Collector output:
+docker logs --since 2m otel-collector
+
+Restore the destination:
+docker start jaeger
+docker ps --filter name=jaeger
+
+In Prometheus at http://localhost:9090/, inspect these expressions for exporter otlp_grpc/jaeger:
+otelcol_exporter_queue_size{exporter="otlp_grpc/jaeger"}
+otelcol_exporter_queue_capacity{exporter="otlp_grpc/jaeger"}
+otelcol_exporter_send_failed_spans{exporter="otlp_grpc/jaeger"}
+otelcol_exporter_enqueue_failed_spans{exporter="otlp_grpc/jaeger"}
+otelcol_exporter_sent_spans{exporter="otlp_grpc/jaeger"}
+
+Search Jaeger at http://localhost:8080/jaeger/ui/ using the observed UTC interval.
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,9 @@
+SETUP — complete with actual observations; retain original failures
+Tested revision and included changes: [FILL]
+Operator, UTC test time and authorized environment: [FILL]
+Dependency versions and safe configuration paths: [FILL]
+Exact launch/readiness commands: [FILL]
+Expected readiness: [FILL]
+Actual exit codes and observed status: [FILL]
+Failure/correction history (or actually observed none): [FILL]
+Safe retained evidence reference: [FILL]

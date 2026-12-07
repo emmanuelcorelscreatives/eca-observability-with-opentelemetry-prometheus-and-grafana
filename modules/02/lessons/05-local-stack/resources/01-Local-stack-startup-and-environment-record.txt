@@ -1,0 +1,62 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 5: Local stack
+Resource: Local stack startup and environment record
+Purpose: Run and document the pinned local demo without losing the exact configuration or mistaking startup for telemetry verification.
+
+Use a trusted local machine. Check Docker access, Docker Desktop subscription eligibility if applicable, sufficient spare memory and disk capacity on an isolated practice machine. For this exact 3.1.0 core+observability configuration, 25 services declare about 6.66 GiB of aggregate memory limits. This is not a measured working set or a guaranteed minimum: allow additional headroom for the operating system, Docker and initialization; do not rely on the older 3 GB estimate. Check current available disk and image requirements before pulling.
+
+Security boundary: this demo publishes service ports without a loopback-only host binding and mounts the host filesystem and Docker socket into its Collector. Use only a trusted, isolated workstation/VM with an appropriate host firewall; do not run it on a shared production host or expose it to untrusted networks. Read-only Docker-socket mounting is not a security sandbox. Never use real payment/customer data.
+
+Prerequisites:
+docker version
+docker compose version
+git --version
+Confirm that docker version displays a server section and that Docker Compose is version 2 or later.
+
+Get the fixed source:
+git clone --branch 3.1.0 --depth 1 https://github.com/open-telemetry/opentelemetry-demo.git
+cd opentelemetry-demo
+git rev-parse HEAD
+Record the returned commit. The inspected 3.1.0 tag resolved to dedc0178918e260823323b8d95005a8cb924b007. If yours differs, reconcile that change before treating it as the checked source; do not just copy this hash into the record.
+
+Edit the repository’s .env.override file and save these lines:
+DEMO_VERSION=3.1.0
+IMAGE_VERSION=3.1.0
+
+Check the effective minimal-mode configuration:
+docker compose --env-file .env --env-file .env.override -f compose.yaml -f compose.observability.yaml -f compose.extras.yaml config --quiet
+docker compose --env-file .env --env-file .env.override -f compose.yaml -f compose.observability.yaml -f compose.extras.yaml config --images
+Record the actual image list; check that demo service images use 3.1.0 rather than latest. The checked-out .env supplies versioned dependency settings.
+
+Start and inspect:
+docker compose --env-file .env --env-file .env.override -f compose.yaml -f compose.observability.yaml -f compose.extras.yaml up --detach
+docker compose --env-file .env --env-file .env.override -f compose.yaml -f compose.observability.yaml -f compose.extras.yaml ps --all
+Inspect the actual state of frontend-proxy, otel-collector, prometheus, grafana, jaeger, opensearch, and application services. Allow time for initialization; investigate exited or repeatedly restarting services.
+
+Access checks:
+Store: http://localhost:8080/
+Grafana: http://localhost:8080/grafana/
+Jaeger: http://localhost:8080/jaeger/ui/
+Prometheus: http://localhost:9090/
+Check OpenSearch by container state. The Compose file gives the Collector, Grafana and Jaeger dynamically published host ports; it does not promise host ports 4318, 3000 or 16686. Use the frontend-proxy browser URLs above, and discover an actual Collector HTTP host endpoint with the same full Compose command followed by: port otel-collector 4318. Update later host-based SDK labs to that actual endpoint, or use their separate local Collector setup; do not assume localhost:4318 reaches this demo. Do not treat a reachable interface as proof that an end-to-end request has produced telemetry.
+
+First startup diagnostic example:
+docker compose --env-file .env --env-file .env.override -f compose.yaml -f compose.observability.yaml -f compose.extras.yaml logs --tail 80 otel-collector
+Replace otel-collector with the affected Compose service when appropriate. After correcting a startup issue, repeat up --detach, ps --all, and the relevant access check.
+
+Environment record to fill in from your own run:
+Source release: 3.1.0
+Git commit returned: __________
+Override file: .env.override
+Override entries: DEMO_VERSION=3.1.0; IMAGE_VERSION=3.1.0
+Compose files, in order: compose.yaml; compose.observability.yaml; compose.extras.yaml
+Resolved image names and versions: __________
+Docker and Compose versions observed: __________
+Store access: __________
+Grafana access: __________
+Jaeger access: __________
+Prometheus access: __________
+OpenSearch container state: __________
+Port, memory, disk, registry-access, or other startup adjustments: __________
+Keep the stack running if continuing directly to the next lesson. When finished with your own isolated demo, use the same env files and Compose file list followed by down. Do not add --volumes unless you intentionally want to discard your own retained demo data. Do not run these commands against a shared or production Compose project.
+
+Verified course plan date: 2026-11-04

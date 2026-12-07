@@ -1,0 +1,66 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 8: SDK setup
+Resource: Two-service SDK setup
+Purpose: Reproduce the pinned local setup and check each service’s emitted identity.
+
+Save these four files in the same project directory.
+
+requirements.txt
+Flask==3.1.3
+opentelemetry-sdk==1.45.1
+opentelemetry-instrumentation-flask==0.66b1
+
+telemetry.py
+from opentelemetry import trace
+from opentelemetry.sdk.resources import SERVICE_NAME, Resource
+from opentelemetry.sdk.trace import TracerProvider
+from opentelemetry.sdk.trace.export import ConsoleSpanExporter, SimpleSpanProcessor
+
+
+def init_telemetry(service_name):
+    provider = TracerProvider(resource=Resource.create({SERVICE_NAME: service_name}))
+    provider.add_span_processor(SimpleSpanProcessor(ConsoleSpanExporter()))
+    trace.set_tracer_provider(provider)
+
+orders.py
+from flask import Flask
+from opentelemetry.instrumentation.flask import FlaskInstrumentor
+from telemetry import init_telemetry
+
+init_telemetry("orders-api")
+app = Flask(__name__)
+FlaskInstrumentor().instrument_app(app)
+
+
+@app.get("/checkout")
+def checkout():
+    return "checkout ready\n"
+
+inventory.py
+from flask import Flask
+from opentelemetry.instrumentation.flask import FlaskInstrumentor
+from telemetry import init_telemetry
+
+init_telemetry("inventory-api")
+app = Flask(__name__)
+FlaskInstrumentor().instrument_app(app)
+
+
+@app.get("/availability")
+def availability():
+    return "inventory ready\n"
+
+In the active Python environment, from that directory:
+python -m pip install -r requirements.txt
+
+Keep each server running in its own terminal:
+flask --app orders run --port 8001 --no-reload
+flask --app inventory run --port 8002 --no-reload
+
+In a third terminal, send one request to each:
+curl http://127.0.0.1:8001/checkout
+curl http://127.0.0.1:8002/availability
+
+Check the resource in each service’s own terminal output. The orders span should have service.name set to orders-api; the inventory span should have service.name set to inventory-api. Restart a service after changing its startup code, then request its route again to check the new output.
+
+Verified course plan date: 2026-11-04
+Dependency correction: SDK 1.45.1 requires semantic-conventions 0.66b1. Use Flask instrumentation 0.66b1, not 0.66b0; the old pair cannot resolve together. See the clean practice files and in-process verification instructions.

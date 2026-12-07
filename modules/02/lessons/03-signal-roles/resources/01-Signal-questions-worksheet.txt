@@ -1,0 +1,27 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 3: Signal roles
+Resource: Signal questions worksheet
+Purpose: Adapt one question and one evidence limit per signal to the user journey selected in the previous lesson.
+
+Worked example — replace submit order with your selected user action.
+
+Journey: submit order
+Metrics question: Are submit-order requests becoming slower or failing more often across many attempts?
+Metrics alone cannot show where one particular request spent its time.
+
+Trace question: In one slow submit-order request, which recorded operation took time, and in what sequence?
+One trace alone cannot establish how often all submit-order requests are slow.
+
+Logs question: What event was recorded when the submit-order attempt was rejected?
+Logs alone cannot establish the path or the frequency of every submit-order request.
+
+Start with scale; inspect one path; read recorded events for context.
+
+Your journey: ____________________
+Metrics question across many attempts: ____________________
+What metrics alone cannot establish: ____________________
+Trace question about one request path: ____________________
+What one trace alone cannot establish: ____________________
+Logs question about a recorded event: ____________________
+What logs alone cannot establish: ____________________
+
+Verified course plan date: 2026-11-04

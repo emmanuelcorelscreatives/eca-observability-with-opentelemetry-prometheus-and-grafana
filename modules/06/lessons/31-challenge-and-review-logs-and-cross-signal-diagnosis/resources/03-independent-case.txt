@@ -1,0 +1,30 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 31: Challenge and review: Logs and cross-signal diagnosis
+Resource: independent-case.txt
+Purpose: Separate assignment fixture for following a failed checkout from a dashboard observation toward a trace and available logs when the trace lookup is empty.
+
+INDEPENDENT PRACTICE FIXTURE — invented records, not live telemetry
+
+Test request
+Expected: POST /checkout returns HTTP 201.
+Observed: isolated test request case-205 returned HTTP 502 at 2026-10-16T09:22:18.410Z.
+Initial hypothesis to review: inventory-service is unavailable.
+
+Dashboard observation
+Panel source: request responses grouped by route and status class.
+Window: 2026-10-16T09:20:00Z through 2026-10-16T09:25:00Z.
+Route: POST /checkout.
+Server-error responses in window: 1.
+Test conditions: one checkout request was sent in this isolated window.
+
+Trace lookup recorded for this exercise
+Trace identifier copied from the checkout log: 9ea04279d7834c489149f8b2d510b60a.
+Tracing source lookup by that exact identifier, with the time range 2026-10-16T09:20:00Z through 2026-10-16T09:25:00Z: no trace returned in the captured record.
+No trace spans are supplied for this request.
+
+Available application log event
+2026-10-16T09:22:18.388Z service=checkout-service severity=ERROR trace_id=9ea04279d7834c489149f8b2d510b60a request_id=case-205 operation=reserve_inventory message="inventory reservation timed out"
+
+Task
+Follow the dashboard observation to the recorded trace lookup and then to the available log. Write the expected and observed results, the most precise supported finding, what remains unconfirmed, and the lookup or time-window checks you would make. Do not infer an inventory-service span, a payment call, or service downtime from this record.
+
+Verified course plan date: 2026-11-04

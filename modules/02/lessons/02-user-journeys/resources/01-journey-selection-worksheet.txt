@@ -1,0 +1,86 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 2: User journeys
+Resource: journey-selection-worksheet.txt
+Purpose: Record, compare, and select a primary user journey and one reproducible user-visible failure case.
+
+USER JOURNEY SELECTION WORKSHEET
+
+Use user-centered action names. Record request paths exactly as they appear in your browser's Network panel. Use only fictional or course-provided test information.
+
+CANDIDATE JOURNEYS
+
+1. Journey: Browse catalog
+Start: Store home page
+Action: View the available products
+Expected visible response: A product list is displayed
+Test input: None
+Anchor request: [Record the actual product-list request]
+User impact if unsuccessful: Shopper cannot discover available products
+
+2. Journey: Open product
+Start: Product catalog is visible
+Action: Open one displayed product
+Expected visible response: The selected product's details are displayed
+Test input: [Record the selected course product]
+Anchor request: [Record the actual product-detail request]
+User impact if unsuccessful: Shopper cannot evaluate the selected product
+
+3. Journey: Add product to cart
+Start: Selected product page is visible
+Action: Add quantity 1 to the cart
+Expected visible response: Cart count and cart contents include the product
+Test input: Selected course product; quantity 1
+Anchor request: [Record the actual cart request]
+User impact if unsuccessful: Shopper cannot prepare a purchase
+
+4. Journey: Complete checkout
+Start: Cart contains one known product with quantity 1
+Action: Submit checkout using the supplied fictional test values
+Expected visible response: Order confirmation appears and the cart is cleared
+Test input: Same course product, quantity 1, and supplied fictional checkout values
+Anchor request: POST /api/checkout
+User impact if unsuccessful: Shopper cannot complete a purchase
+
+COMPARISON
+
+For each candidate, answer:
+- What user goal is blocked when this action fails?
+- Is success or failure visible without guessing?
+- Can the action be repeated safely with controlled input?
+
+PRIMARY JOURNEY
+
+Name: Complete checkout
+Start: Cart contains one known product with quantity 1
+Action: Submit checkout with the supplied fictional values
+Expected response: Order confirmation appears and the cart is cleared
+Test input: Same known product, quantity 1, and supplied fictional checkout values
+Anchor request: POST /api/checkout
+User impact: Shopper cannot complete a purchase
+Reason selected: Core user outcome, unambiguous result, and safely repeatable input
+
+OBSERVABLE FAILURE CASE
+
+Journey: Complete checkout
+Start: Cart contains the same known product with quantity 1
+Action: Submit checkout with the same fictional values
+Controlled condition: paymentFailure = 100%
+Expected user-visible result: Checkout does not complete and the order is not confirmed
+Actual page response: [Record the exact observed response]
+Actual request status: [Record the exact observed status]
+Anchor request: POST /api/checkout
+User impact: Shopper cannot complete the purchase
+Cleanup: Restore paymentFailure = off after the test
+
+FINAL CHECK
+
+[ ] The journey name describes a user action rather than a component.
+[ ] The starting state can be recreated.
+[ ] The expected visible result is specific.
+[ ] The test input is fictional, safe, and repeatable.
+[ ] One request anchors the outcome.
+[ ] The impact is written from the user's perspective.
+[ ] The successful and unsuccessful cases use equivalent input.
+[ ] Only the documented controlled condition changes in the failure case.
+[ ] The failure condition is restored to off after testing.
+
+Verified course plan date: 2026-11-04

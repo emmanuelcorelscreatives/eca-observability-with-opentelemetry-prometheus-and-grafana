@@ -1,0 +1,20 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 23: Scrape health
+Resource: Scrape-health practice card
+Purpose: Repeat the controlled check and record whether request data is safe to interpret.
+
+Use a local practice configuration, not a shared deployment. In Prometheus, open Status → Configuration and record the application job, expected target, and scrape interval. Open Status → Target health and record whether that exact target appears, its state, its last scrape, and any error. For a local self-scrape job with target localhost:9090, establish a baseline in the Table query view with:
+up{job="prometheus",instance="localhost:9090"}
+scrape_samples_scraped{job="prometheus",instance="localhost:9090"}
+time() - timestamp(scrape_samples_scraped{job="prometheus",instance="localhost:9090"})
+
+Controlled case for the demonstrated Compose practice instance: save the original mounted prometheus.yml; change only the prometheus self-scrape target from localhost:9090 to 127.0.0.1:1; run docker compose kill -s HUP prometheus from the Compose project directory. Confirm that Status → Configuration shows the edited target before interpreting Target health. Compare these Table queries:
+up{job="prometheus",instance="127.0.0.1:1"}
+up{job="prometheus",instance="localhost:9090"}
+absent(up{job="prometheus",instance="localhost:9090"})
+absent(up{job="prometheus",instance="127.0.0.1:1"})
+scrape_samples_scraped{job="prometheus",instance="localhost:9090"}
+count_over_time(scrape_samples_scraped{job="prometheus",instance="localhost:9090"}[5m])
+
+Interpretation: up equal to zero means a configured scrape failed; an absent series means the selector has no current match; a range query can still find older samples. Neither missing data nor a failed scrape is evidence of zero application errors. Restore localhost:9090, reload with docker compose kill -s HUP prometheus, and confirm the active configuration, healthy target, and fresh samples. For the application, copy the real job, instance, and request-metric names from the running stack rather than reusing the self-scrape labels.
+
+Verified course plan date: 2026-11-04

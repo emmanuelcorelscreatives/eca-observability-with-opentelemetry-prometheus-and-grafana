@@ -1,0 +1,32 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 43: Challenge and review: Performance investigation
+Resource: performance_claim_review.txt
+Purpose: A blank record for correcting the student's application claim. Grafana documents dashboard time ranges and panel-specific overrides. ([grafana.com](https://grafana.com/docs/grafana/latest/visualizations/dashboards/use-dashboards/?utm_source=openai))
+
+Selected request and operation:
+Original performance claim:
+Targeted change:
+
+Expected fair test:
+Before version and input:
+After version and input:
+Shared request rate and concurrency:
+Shared environment, dependency state, and cache state:
+Latency definition and calculation:
+
+Observed before window and time zone:
+Observed before completed requests / failures:
+Observed before latency:
+Observed after window and time zone:
+Observed after completed requests / failures:
+Observed after latency:
+Dashboard or saved evidence locations:
+
+Changed condition or missing evidence:
+Why the original comparison cannot support its full claim:
+Rerun conditions and window, if available:
+Rerun completed requests / failures and latency:
+Reason for revising the claim:
+Final claim, with its scope or limitation:
+
+
+Verified course plan date: 2026-11-04

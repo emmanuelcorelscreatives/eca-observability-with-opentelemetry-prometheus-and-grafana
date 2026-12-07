@@ -1,0 +1,27 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 35: Runbook links
+Resource: serve-runbook.commands.txt
+Purpose: Commands for serving and checking the local runbook destination on common course workstations.
+
+Place "checkout-latency.html" in the "runbooks" directory under the project root.
+
+macOS or Linux:
+mkdir -p "runbooks"
+python3 -m http.server 8088 --directory "runbooks"
+
+Run this check from a second terminal:
+curl -I "http://localhost:8088/checkout-latency.html"
+
+A successful request has HTTP status code 200. Header wording can vary by Python version and operating system.
+
+Windows PowerShell:
+New-Item -ItemType Directory -Force -Path "runbooks"
+py -m http.server 8088 --directory "runbooks"
+
+Run this check from a second PowerShell window:
+(Invoke-WebRequest -Method Head -Uri "http://localhost:8088/checkout-latency.html").StatusCode
+
+The expected status code is 200.
+
+Keep the server command running while Grafana or a browser needs to open the runbook. Stop the temporary server with Ctrl+C after the lab is complete.
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,12 @@
+PRIMARY REQUEST — expected is not observed
+Tested revision/environment: [FILL]
+Saved request method/address/non-sensitive inputs: [FILL]
+Actual UTC request time: [FILL]
+Expected status AND business result: [FILL]
+Observed status AND business result: [FILL]
+Semantic response check and actual result: [FILL]
+Matched trace ID and basis for matching, or match not established: [FILL]
+Visible service identities: [FILL]
+Metric/query reference, exact service filters and time window: [FILL]
+Permitted sanitized evidence reference and capture time: [FILL]
+Remaining uncertainty: [FILL]

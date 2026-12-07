@@ -1,0 +1,55 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 6: Guided build: Service map and telemetry plan
+Resource: Journey map and baseline worksheet
+Purpose: Keep one request's input, observed response, service boundaries, telemetry questions, and repeat conditions together.
+
+JOURNEY
+User action:
+User-visible start condition:
+User-visible success condition:
+User-visible failure condition:
+
+BASELINE — ATTEMPT 1
+Pinned stack version or revision:
+Date and time of attempt:
+Entry address:
+Chosen item or other repeatable input:
+Quantity or other relevant input:
+Starting application state:
+Session setup, without recording its identifier:
+Browser cache state:
+Network throttling state:
+Other workload or flags in effect:
+Observed page outcome:
+Observed request method and path, if captured:
+Observed response status, if captured:
+Relevant response outcome, without private payload data:
+Browser-reported duration, if captured:
+Any mismatch between response and page:
+
+SERVICE MAP
+Draw only the path relevant to the selected request. For each arrow, record what establishes the route: browser capture, application code, configuration, or architecture description. Keep related but separate page requests in a note.
+
+Boundary | Call or dependency | Basis for map | Operational question | Proposed evidence | What that evidence cannot establish
+
+REPEAT RULE
+How to recreate the starting state:
+Action to perform exactly once:
+Conditions to keep the same:
+Conditions that differed:
+
+BASELINE — ATTEMPT 2, IF PERFORMED
+Date and time:
+Observed page outcome:
+Observed request method, path, and status:
+Browser-reported duration:
+Differences from attempt 1:
+
+WORKED MAP SHAPE FOR THE ADD-TO-CART EXAMPLE
+Browser -> frontend-proxy -> frontend -> cart -> Valkey
+Public operation to inspect: POST /api/cart.
+Related product-page activity belongs in a separate note, not automatically inside that POST.
+All observation fields above must be filled from your own run; the map shape is not a recorded request result.
+
+Example grounding: the demo's local web-store address is documented in its Docker instructions. ([opentelemetry.io](https://opentelemetry.io/docs/demo/docker-deployment/)) The published architecture shows the frontend-proxy, frontend, cart, and cache relationships. ([opentelemetry.io](https://opentelemetry.io/docs/demo/architecture/?utm_source=openai)) The frontend cart handler documents the POST operation and its cart calls. ([github.com](https://github.com/open-telemetry/opentelemetry-demo/blob/main/src/frontend/pages/api/cart.ts?utm_source=openai)) The cart service description identifies Valkey as its store. ([opentelemetry.io](https://opentelemetry.io/docs/demo/services/cart/?utm_source=openai)) Chrome's Network documentation describes request status, timing, and response inspection. ([developer.chrome.com](https://developer.chrome.com/docs/devtools/network/reference?authuser=0&hl=en&utm_source=openai))
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,20 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 35: Runbook links
+Resource: runbook-link-verification-checklist.txt
+Purpose: A concise check for confirming that an alert's runbook destination is accessible and actionable.
+
+Runbook link verification
+
+[ ] Alert rule: The intended alert contains a "Runbook URL" value.
+[ ] Exact address: The saved address matches the address tested in the browser.
+[ ] Responder access: The named owner can open the runbook without an administrator-only session.
+[ ] Concrete first action: The first screen names what to open and what to select.
+[ ] Time range: The instruction defines a repeatable investigation window.
+[ ] Service scope: The instruction identifies the relevant service or request path.
+[ ] Evidence to record: The runbook asks for specific values or identifiers before a change.
+[ ] Dashboard destination: The dashboard link opens the intended dashboard and variable selection.
+[ ] Existing controls: Every named variable, panel, and drill-down still exists.
+[ ] Complete click path: Alert details -> runbook -> first action -> project evidence works end to end.
+[ ] Correct field type: The destination is stored as the "runbook_url" annotation, not as a routing label.
+[ ] Shared-environment check: Any address intended for remote responders is reachable from their environment and is not limited to localhost or a personal draft.
+
+Verified course plan date: 2026-11-04

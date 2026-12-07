@@ -1,0 +1,24 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 36: Guided build: Grafana dashboards and alerts
+Resource: Dashboard and alert query worksheet
+Purpose: Keep the dashboard measurements and real alert query aligned.
+
+Selected user journey: __________
+Selected service identity and exact Prometheus label: __________
+Prometheus data source: __________
+Request-rate query, verified in Explore: __________
+Error-ratio query, verified in Explore: __________
+P95 latency query, verified in Explore: __________
+Query output unit: __________
+Recent time range and observed sample check: __________
+Dashboard: Service journey overview
+Panels: Request rate; Error ratio; P95 request latency
+Alert: Frontend p95 request latency high — replace the example service name with the selected service identity.
+Alert query: copy the verified P95 query exactly; use a fixed service filter, not a dashboard variable.
+Example condition: Last is above 0.75 seconds; evaluate every 30s; pending period 1m; Keep firing for none.
+Owner team: __________
+Sandbox contact point: __________
+Dashboard-panel destination: __________
+Runbook destination and first action: __________
+Check after restoration: alert data source is Prometheus; saved query and links match the worksheet.
+
+Verified course plan date: 2026-11-04

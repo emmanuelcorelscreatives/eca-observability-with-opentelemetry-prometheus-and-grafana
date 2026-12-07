@@ -1,0 +1,18 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 26: Structured logs
+Resource: Run commands
+Purpose: Reproduce each condition and check the emitted records.
+
+Run in the folder containing both Python files. On Windows, replace python3 with py -3.
+
+python3 structured_logs.py normal
+python3 structured_logs.py slow
+python3 structured_logs.py unavailable
+
+Capture each run separately; the unavailable run intentionally exits with status 1.
+
+python3 structured_logs.py normal > normal.jsonl
+python3 structured_logs.py slow > slow.jsonl
+python3 structured_logs.py unavailable > failed.jsonl
+python3 verify_logs.py normal.jsonl slow.jsonl failed.jsonl
+
+Verified course plan date: 2026-11-04

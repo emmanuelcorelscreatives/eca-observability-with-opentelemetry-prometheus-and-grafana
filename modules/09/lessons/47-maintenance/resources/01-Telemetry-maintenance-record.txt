@@ -1,0 +1,64 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 47: Maintenance
+Resource: Telemetry maintenance record
+Purpose: A reusable file for assigning owners, recording change triggers and checking that revised views still answer their questions.
+
+# Telemetry maintenance
+
+## Purpose and scope
+Question: [What user-impact or diagnostic question must this view answer?]
+Services and telemetry covered: [Names]
+Maintained dashboards and saved queries: [Names]
+
+## Ownership
+Telemetry owner and contact: [Named person or maintained team contact]
+Responsibility: emitted field names, meanings, units and allowed values.
+Dashboard owner and contact: [Named person or maintained team contact]
+Responsibility: dashboard questions, queries, variables, units and descriptions.
+Review rule: [Who reviews producer changes, dashboard revisions and changes affecting both?]
+
+## Consumed telemetry contract
+For each field used by a maintained view, record:
+- Emitting service and field name: [ ]
+- Signal and meaning: [ ]
+- Unit and allowed values, where relevant: [ ]
+- Consuming panels, saved queries and alerts: [ ]
+
+## Review triggers
+- Request route, dependency or service boundary changes.
+- A field name, allowed value, unit or meaning changes.
+- Instrumentation or pipeline changes affect delivered telemetry.
+- A dashboard question, query, variable or unit changes.
+- A periodic review finds a panel with no clear question or continuing use.
+
+## Change record
+Status: proposed / in progress / checked
+Proposed change and reason: [ ]
+Old contract and proposed contract: [ ]
+Known consumers: [ ]
+Telemetry owner review: [ ]
+Dashboard owner review: [ ]
+Agreed update order or temporary overlap: [ ]
+Location of the project's normal change record: [ ]
+
+## Update sequence
+1. Describe the change and find consumers in the handover inventory.
+2. Review field meaning, unit and allowed values with the telemetry owner.
+3. Review affected Grafana panels and saved queries with the dashboard owner; inspect alerts separately.
+4. Agree on the order of producer and consumer updates, including any transition period.
+5. Check observed telemetry and views before recording completion.
+For a dashboard-only revision, begin with the question the panel should answer and perform the relevant consumer checks.
+
+## Acceptance check
+Intended question: [ ]
+Known request activity and selected time range: [ ]
+Expected field names and values observed in delivered telemetry: [Observation, or pending]
+Affected panels include the intended requests and outcomes: [Observation, or pending]
+Selected service, units and descriptions checked: [Observation, or pending]
+Affected alerts inspected separately: [Observation, or not applicable]
+If pending, activity or access needed to complete the check: [ ]
+
+## Open issues and next improvement
+Open issue, follow-up owner and condition for closure: [ ]
+Next reasonable improvement and owner: [ ]
+
+Verified course plan date: 2026-11-04

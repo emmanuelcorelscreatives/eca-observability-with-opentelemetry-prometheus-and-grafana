@@ -1,0 +1,41 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 30: Guided build: Logs and cross-signal diagnosis
+Resource: Cross-signal verification record
+Purpose: Preserve replay inputs and a short, reviewable trail from dashboard symptom to trace and correlated logs.
+
+Request and replay
+Selected user journey and route:
+Receiving service:
+Existing replay procedure or exact safe request inputs:
+Controlled failure condition:
+Attempt timestamp and timezone:
+Actual response status or outcome:
+Additional identical attempt timestamps, if used:
+
+Dashboard observation
+Dashboard name or internal link:
+Selected service:
+Absolute time range and timezone:
+Request activity observed:
+Error activity observed:
+
+Matching trace
+Tempo internal link or full trace ID:
+Root service, route or operation, and start time:
+Root response status:
+Caller outgoing span and observed response:
+Receiving service span and observed response, if present:
+First boundary with an observed failure:
+
+Correlated logs
+Loki service selection and query used:
+Event 1: timestamp, emitting service, severity, event name or safe message, full trace-ID match:
+Event 2, if relevant: timestamp, emitting service, severity, event name or safe message, full trace-ID match:
+
+Conclusion
+Observed (cite the panel window, specific spans, and matching log events):
+Best explanation of the failing boundary (mark any unproven cause as an inference):
+Verification: dashboard window includes replay; trace matches route and response; log IDs match the full trace ID; services lie on the trace path.
+
+Do not record credentials, tokens, customer details, or request bodies.
+
+Verified course plan date: 2026-11-04

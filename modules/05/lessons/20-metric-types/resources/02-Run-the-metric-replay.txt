@@ -1,0 +1,15 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 20: Metric types
+Resource: Run the metric replay
+Purpose: Install the demonstrated client version if needed and run the example in the working Python environment.
+
+macOS or Linux:
+python3 -m pip install prometheus-client==0.26.0
+python3 metric_types.py
+
+Windows:
+py -m pip install prometheus-client==0.26.0
+py metric_types.py
+
+Run the command from the folder containing metric_types.py. Installation is unnecessary if that version is already available in your working environment.
+
+Verified course plan date: 2026-11-04

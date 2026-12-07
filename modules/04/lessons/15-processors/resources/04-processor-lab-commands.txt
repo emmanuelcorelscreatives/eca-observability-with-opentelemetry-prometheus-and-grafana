@@ -1,0 +1,18 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 15: Processors
+Resource: processor-lab-commands
+Purpose: Repeat the same send against the baseline and processed configurations.
+
+Save processor-lab-baseline.yaml as processor-lab.yaml beside sample-traces.json. With Docker running, open two terminals in that directory.
+
+Terminal 1, baseline run:
+docker run --rm --name processor-lab -p 127.0.0.1:4318:4318 -v "$PWD/processor-lab.yaml:/etc/otelcol/config.yaml:ro" otel/opentelemetry-collector:0.164.0
+
+Terminal 2, send and inspect:
+curl -sS -i -X POST http://localhost:4318/v1/traces -H 'Content-Type: application/json' --data-binary @sample-traces.json
+docker logs processor-lab
+
+Stop Terminal 1 with Control-C. Replace processor-lab.yaml with the contents of the processed configuration resource. Start the identical docker run command again in Terminal 1. Repeat the identical curl command in Terminal 2. After allowing the batch timeout to pass, repeat docker logs processor-lab. If the exporter output has not appeared, wait and inspect the logs again.
+
+On Windows with Docker Desktop, run these commands from a Bash-compatible terminal in the directory containing the files. The $PWD volume-mount expression is Bash syntax.
+
+Verified course plan date: 2026-11-04

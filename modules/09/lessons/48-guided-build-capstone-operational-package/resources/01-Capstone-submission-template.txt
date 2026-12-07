@@ -1,0 +1,16 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 48: Guided build: Capstone operational package
+Resource: Capstone submission template
+Purpose: A compact file structure and fill-in guide for the final package.
+
+Keep the working application and its configuration in the repository. Add:
+submission/START-HERE.md — repository revision and any included local changes; prerequisites; approved environment-variable sources; exact start and stop commands; primary and negative request instructions; ordered links to the files below.
+submission/evidence/01-setup.txt — revision, test time, start commands, observed status, and any setup failure or correction.
+submission/evidence/02-primary.txt — saved request, expected and observed behavior, test time, trace match if established, and metric view with service and time window.
+submission/evidence/03-negative.txt — saved negative input, expected and observed behavior, test time, and relevant safe trace or log reference.
+submission/evidence/04-diagnosis.md — user-visible symptom; linked observations; evidence-supported diagnosis; alternative or remaining limit; code, configuration, or data references.
+submission/evidence/05-recheck.txt — correction made; fresh primary and negative checks; their times and observed results; file-reference check.
+submission/DECISIONS.md — decision; reason; supporting file or observation; limit or tradeoff.
+submission/RUNBOOK.md — safe first reproduction step; service and time selection; evidence to compare; recovery or revision action; owner; verification step.
+submission/HANDOVER.md — owners and update locations for instrumentation, Collector, queries, dashboards, alerts, and runbook; how to distinguish application failure from telemetry absence.
+
+Verified course plan date: 2026-11-04

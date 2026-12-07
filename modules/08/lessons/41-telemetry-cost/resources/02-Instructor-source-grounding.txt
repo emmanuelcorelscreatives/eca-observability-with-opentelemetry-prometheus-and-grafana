@@ -1,0 +1,7 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 41: Telemetry cost
+Resource: Instructor source grounding
+Purpose: Backstage references for the demonstrated Prometheus controls and retention distinctions; not narration or on-screen copy.
+
+Prometheus documents the TSDB status endpoint and its head, metric-name, and label statistics. ([prometheus.io](https://prometheus.io/docs/prometheus/latest/querying/api/?utm_source=openai)) Prometheus documents the per-target scrape_samples_post_metric_relabeling metric. ([prometheus.io](https://prometheus.io/docs/concepts/jobs_instances/?utm_source=openai)) Its configuration reference defines global and job-level scrape intervals. ([prometheus.io](https://prometheus.io/docs/prometheus/latest/configuration/configuration/?utm_source=openai)) Its API exposes loaded configuration and flags, while its storage documentation explains time and size retention and approximate capacity planning. ([prometheus.io](https://prometheus.io/docs/prometheus/latest/querying/api/?utm_source=openai)) Grafana documents retention separately for Loki logs and Tempo traces. ([grafana.com](https://grafana.com/docs/loki/latest/operations/storage/retention/?utm_source=openai))
+
+Verified course plan date: 2026-11-04

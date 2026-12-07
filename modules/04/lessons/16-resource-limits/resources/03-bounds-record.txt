@@ -1,0 +1,28 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 16: Resource limits
+Resource: bounds-record.txt
+Purpose: Record configured bounds separately from observed results.
+
+Collector image: otel/opentelemetry-collector:0.164.0
+Container memory limit: 512 MiB
+GOMEMLIMIT: 320 MiB
+Memory check interval: 1 second
+Memory-limiter hard heap limit: 400 MiB
+Spike allowance: 80 MiB
+Calculated soft threshold: 320 MiB
+Batch maximum: 10 spans
+Exporter queue sizer: requests
+Exporter queue capacity: 16 queued requests
+Exporter queue consumers: 1
+Workload: 1,200 trace requests; 12 workers; local sink delay 0.12 seconds per export request
+
+Observed queue capacity and exporter label: __________
+Largest queue size actually observed, with sample number: __________
+Largest heap allocation actually observed, in bytes: __________
+Largest resident memory actually observed, in bytes: __________
+HTTP outcome counts printed by load.py: __________
+Processor-refused-spans counter: absent / unchanged / changed; readings: __________
+Exporter-enqueue-failed-spans counter: absent / unchanged / changed; readings: __________
+
+Keep the queue’s unit with its capacity. A request-sized queue does not set a byte limit on process memory, and the memory-limiter threshold concerns heap allocation rather than total resident memory. ([github.com](https://github.com/open-telemetry/opentelemetry-collector/blob/main/exporter/exporterhelper/README.md?plain=1&utm_source=openai))
+
+Verified course plan date: 2026-11-04

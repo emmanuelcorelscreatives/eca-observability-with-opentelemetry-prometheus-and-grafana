@@ -1,0 +1,35 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 13: Challenge and review: OpenTelemetry instrumentation
+Resource: Challenge commands and evidence record
+Purpose: Run both request conditions and preserve a concrete before-and-after trace comparison.
+
+In the prepared Python environment, open separate terminals in the directory containing the three fixture files.
+
+Inventory terminal:
+```sh
+python inventory.py
+```
+Checkout terminal:
+```sh
+python checkout.py
+```
+Request terminal, direct reference:
+```sh
+curl -sS -X POST http://127.0.0.1:8000/checkout -H 'Content-Type: application/json' -d '{"mode":"direct"}'
+```
+Request terminal, changed boundary before repair:
+```sh
+curl -sS -X POST http://127.0.0.1:8000/checkout -H 'Content-Type: application/json' -d '{"mode":"thread"}'
+```
+After editing checkout.py, stop and restart its process, then repeat that exact `thread` command. For Windows PowerShell, use `python inventory.py` and `python checkout.py` in separate terminals; the request equivalent is:
+```powershell
+Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/checkout -ContentType application/json -Body '{"mode":"thread"}'
+```
+
+Evidence record to fill with your own run:
+- Direct reference: request input; response; checkout incoming trace ID; checkout dispatch and reservation span IDs; outgoing HTTP span ID; inventory incoming and stock-check span IDs; parent relationships.
+- Changed input before repair: same fields; mark where checkout’s incoming trace stops; record the separate trace ID, if emitted, for worker and inventory work.
+- Changed input after repair: same input and response; new trace ID; verify checkout dispatch → checkout reservation → outgoing HTTP → inventory incoming → inventory stock check by actual parent relationships.
+- Code difference: the context capture and worker-target change.
+- Remaining limitation: write down any exercised boundary or missing span that still prevents a complete-path conclusion. Never substitute an expected identifier for one emitted by your run.
+
+Verified course plan date: 2026-11-04

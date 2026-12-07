@@ -1,0 +1,7 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 42: Guided build: Performance investigation
+Resource: Technical references
+Purpose: Source record for the tracing, timing, and Grafana interface used in the exercise.
+
+OpenTelemetry’s Python exporter and manual-span documentation support the tracer setup and nested span view. ([opentelemetry.io](https://opentelemetry.io/docs/languages/python/exporters/?utm_source=openai)) Python’s performance-counter documentation supports measuring elapsed time around each request. ([docs.python.org](https://docs.python.org/3/library/time.html?utm_source=openai)) Grafana documents trace search and timelines for Tempo and Jaeger. ([grafana.com](https://grafana.com/docs/grafana/latest/datasources/tempo/query-editor/traceql-search/?utm_source=openai))
+
+Verified course plan date: 2026-11-04

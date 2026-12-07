@@ -1,0 +1,10 @@
+NEGATIVE CASE — planned rejection is not automatically an outage
+Tested revision/environment (same as primary, or explain difference): [FILL]
+Saved negative request method/address/non-sensitive inputs: [FILL]
+Actual UTC request time: [FILL]
+Expected rejection/status/business behavior and reason: [FILL]
+Observed status/business behavior: [FILL]
+Why observation meets or misses the intended negative expectation: [FILL]
+Relevant trace/log and basis for matching, or authentic absent evidence: [FILL]
+Sanitized evidence reference and capture time: [FILL]
+Conclusions NOT supported by missing telemetry: [FILL]

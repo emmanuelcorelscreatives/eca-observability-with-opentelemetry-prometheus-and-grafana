@@ -1,0 +1,18 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 38: Baseline workload
+Resource: baseline-commands
+Purpose: Bash sequence for entering real staging URLs and capturing two separate baseline windows.
+
+Run in the directory containing baseline.js. Enter two complete, safe GET URLs from your staging app at the prompts. Do not enter credentials in a URL.
+
+k6 version
+read -r -p 'Primary GET URL: ' URL_A
+read -r -p 'Alternate GET URL: ' URL_B
+export URL_A URL_B
+k6 run -e WINDOW=30s baseline.js | tee warmup.txt
+k6 run -e WINDOW=2m baseline.js | tee baseline-1.txt
+k6 run -e WINDOW=30s baseline.js | tee warmup-2.txt
+k6 run -e WINDOW=2m baseline.js | tee baseline-2.txt
+
+Check each run's status and output before continuing; piping through tee can hide a failed k6 exit status in some shells. Record actual start and end times separately. The two-minute windows schedule about 600 starts each only if the generator can maintain five starts per second. Keep the same URLs and cache procedure for the later comparison.
+
+Verified course plan date: 2026-11-04

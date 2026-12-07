@@ -1,0 +1,19 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 17: Failure behavior
+Resource: Exporter interruption record
+Purpose: Keep application, Collector, and backend observations separate during a local exporter-failure exercise.
+
+Stack and exporter: ____________________
+Baseline UTC time: __________  Request and observed HTTP status: __________
+Baseline Jaeger search range and observed traces: ____________________
+Baseline queue size and sent-spans readings: ____________________
+Destination stopped at UTC: __________  Destination restored at UTC: __________
+Request during outage, UTC and observed HTTP status: ____________________
+During outage — queue size/capacity: __________  send-failed-spans change: __________  enqueue-failed-spans change: __________
+Collector log observation, including exact message if relevant: ____________________
+After restoration — queue behavior: __________  sent-spans behavior: __________
+Jaeger search range: __________  Traces starting during outage that arrived after restoration: __________
+Final request, UTC and observed HTTP status: __________
+Application conclusion: ____________________
+Telemetry conclusion — delayed, dropped, or arrival unconfirmed, with the evidence for that wording: ____________________
+
+Verified course plan date: 2026-11-04

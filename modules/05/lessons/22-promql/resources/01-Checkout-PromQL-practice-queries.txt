@@ -1,0 +1,27 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 22: PromQL
+Resource: Checkout PromQL practice queries
+Purpose: Copyable expressions and a compact population check for adapting the lesson to an instrumented service.
+
+Example metric contract: http_requests_total has job, route, and status_code labels. http_request_duration_seconds is a classic duration histogram with job and route labels. Replace these example names or labels with those your service exposes.
+
+All /checkout requests per second:
+sum(rate(http_requests_total{job="checkout",route="/checkout"}[5m]))
+
+Five-hundred-series /checkout requests per second:
+sum(rate(http_requests_total{job="checkout",route="/checkout",status_code=~"5.."}[5m]))
+
+Five-hundred-series error fraction for /checkout:
+sum(rate(http_requests_total{job="checkout",route="/checkout",status_code=~"5.."}[5m])) / sum(rate(http_requests_total{job="checkout",route="/checkout"}[5m]))
+
+Average observed duration, in seconds:
+sum(rate(http_request_duration_seconds_sum{job="checkout",route="/checkout"}[5m])) / sum(rate(http_request_duration_seconds_count{job="checkout",route="/checkout"}[5m]))
+
+Fraction of observed durations at or below 0.3 seconds, if that bucket exists:
+sum(rate(http_request_duration_seconds_bucket{job="checkout",route="/checkout",le="0.3"}[5m])) / sum(rate(http_request_duration_seconds_count{job="checkout",route="/checkout"}[5m]))
+
+Estimated ninety-fifth percentile observed duration, in seconds:
+histogram_quantile(0.95, sum by (le) (rate(http_request_duration_seconds_bucket{job="checkout",route="/checkout"}[5m])))
+
+Population check: Keep job, route, and window identical across a ratio. Add the error-code condition only to its numerator. For histogram fractions, divide a bucket rate by the count rate from the same histogram and selected population. Apply rate to each counter series before summing.
+
+Verified course plan date: 2026-11-04

@@ -1,0 +1,39 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 44: Failure exercise
+Resource: Failure exercise record
+Purpose: Keep the controlled input, negative-case observations, diagnosis, and retest separate without copying customer data.
+
+Environment or pinned demo version: ______
+Journey and product: ______
+Other failure flags changed during exercise: ______
+
+Attempt A — starting condition
+paymentUnreachable setting: off
+Submission time and time zone: ______
+Visible store outcome: ______
+Matching trace ID, if found: ______
+
+Attempt B — negative case
+Time paymentUnreachable was saved as on: ______
+Submission time and time zone: ______
+Same product and journey as Attempt A? ______
+Visible store outcome, in observed terms: ______
+Dashboard time window and selected service/request: ______
+Scrape data recent for that window? ______
+Matching trace ID and reason it matches this request: ______
+Checkout operation and payment-call span: ______
+Observed span status, duration, and error detail: ______
+Matching Payment server work observed? ______
+Log search time window and trace ID: ______
+Matching log event or authentic empty result: ______
+Supported diagnosis, limited to these observations: ______
+First corrective action and time taken: ______
+
+Attempt C — after corrective action
+paymentUnreachable setting: off
+Submission time and time zone: ______
+Visible store outcome: ______
+Matching trace ID and payment-call outcome, if found: ______
+
+Keep test inputs non-sensitive. Do not paste names, email addresses, card details, request bodies, or assumed telemetry results into this record.
+
+Verified course plan date: 2026-11-04

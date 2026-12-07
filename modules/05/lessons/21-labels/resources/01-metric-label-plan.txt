@@ -1,0 +1,48 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 21: Labels
+Resource: metric-label-plan.txt
+Purpose: A fill-in template for choosing and checking bounded request-metric dimensions.
+
+Measurement: completed inbound requests at each service boundary
+Measurements covered: request counter; request-duration histogram
+Use the same approved request dimensions for both measurements.
+
+Service distinction: service.name resource attribute
+Allowed service names for your journey: ______________________________
+Do not add a duplicate custom service dimension to each measurement.
+
+Approved route dimension: http.route (matched template only)
+Service, method, and known route templates:
+_______________________________________________________________
+_______________________________________________________________
+For a custom metric that requires a value when no route matches, use one documented fixed value: __________
+For an existing instrumented metric, record its actual unmatched-route behavior: __________
+Never substitute the raw request path for a route template.
+
+Approved outcome dimension: outcome
+Allowed values: ok | error
+Meaning of ok for this journey: _____________________________________
+Meaning of error for this journey: __________________________________
+If outcome is genuinely unavailable, choose one fixed treatment and document it: __________
+
+Additional proposed dimension, if any: ______________________________
+Operational comparison it enables: __________________________________
+Finite allowed values and owner of that list: ________________________
+If it adds no useful comparison, leave it out.
+
+Never use as request-metric dimensions: customer ID, email, session ID, trace ID, request ID, order ID, full URL, raw path, query string, exception message, or another value supplied freely per request.
+
+Sample request A: _________________________________________________
+Its service, matched route template, and outcome: ____________________
+Sample request B with a different customer or object: _______________
+Its service, matched route template, and outcome: ____________________
+Do these requests reuse bounded dimension values? ___________________
+
+Loose combination ceiling for the planned dimensions:
+Number of allowed services x number of allowed route values x number of allowed outcomes x any additional dimension sizes = __________
+This is a planning ceiling, not a measured time-series count. A histogram may export multiple series per combination, depending on its representation.
+
+Check: Can I compare operations? Can I distinguish the receiving service? Can I separate intended completion from failure? Can arbitrary customer or request data create a new approved value?
+
+When a known route or service is added, update its allowed-value list and recalculate the ceiling.
+
+Verified course plan date: 2026-11-04

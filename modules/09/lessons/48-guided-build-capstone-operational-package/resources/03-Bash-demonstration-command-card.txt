@@ -1,0 +1,28 @@
+Observability with OpenTelemetry, Prometheus and Grafana — Lesson 48: Guided build: Capstone operational package
+Resource: Bash demonstration command card
+Purpose: Commands for the Compose-based demonstration, with the request addresses supplied from the project's saved baseline.
+
+Run at the repository root in Bash. Replace no saved request with a different method merely to fit this GET example.
+
+git rev-parse --verify HEAD
+git status --short
+
+docker compose config --quiet
+docker compose up --wait
+docker compose ps --all
+
+read -r -p 'Primary URL from baseline: ' PRIMARY_URL
+curl -sS -o /dev/null -w '%{http_code}\n' "$PRIMARY_URL"
+
+read -r -p 'Negative URL from baseline: ' NEGATIVE_URL
+curl -sS -o /dev/null -w '%{http_code}\n' "$NEGATIVE_URL"
+
+test -f submission/evidence/03-negative.txt
+printf 'File check exit status: %s\n' "$?"
+
+git diff --check
+git status --short
+
+The Git revision command identifies HEAD; short status exposes working-tree changes. ([git-scm.com](https://git-scm.com/docs/git-rev-parse?utm_source=openai)) Docker Compose can validate resolved configuration before startup, wait for services to be running or healthy, and list their statuses. Those checks do not replace a request test. ([docs.docker.com](https://docs.docker.com/compose/gettingstarted/?utm_source=openai)) curl's output and write-out options allow the GET example to display an HTTP status without saving its response body. ([curl.se](https://curl.se/docs/manpage.html?code=xxx&utm_source=openai))
+
+Verified course plan date: 2026-11-04
